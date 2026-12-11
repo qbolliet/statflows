@@ -33,11 +33,11 @@ pytest.importorskip(
 )
 
 from dt_ducklake_manager import DuckLakeConnector  # noqa: E402
+from dt_ducklake_manager.tables import changes_since  # noqa: E402
 
 import statflows.core.download as download_module  # noqa: E402
 from statflows import iter_registry_entries  # noqa: E402
 from statflows.core.download import SDMXDownloader  # noqa: E402
-from statflows.storage.ducklake.tables import changes_since  # noqa: E402
 from statflows.storage.json import Loader, Saver  # noqa: E402
 from tests.utils.fake_sdmx import (  # noqa: E402
     DATAFLOWS,
@@ -585,7 +585,9 @@ def test_batch_attributes_modifications_per_query(s3_bucket: str, lake, clock) -
     # Étape aval : flux de changements depuis son point de reprise
     conn = make_connector(lake).connect()
     try:
-        changes = changes_since(conn, "db", "DF_ALPHA", watermark)
+        changes = changes_since(
+            conn, "db", "DF_ALPHA", watermark, time_column="TIME_PERIOD"
+        )
         unchanged = changes_since(conn, "db", "DF_ALPHA", changes.current_snapshot)
     finally:
         conn.close()

@@ -45,12 +45,13 @@ import pandas as pd
 # Importation du connecteur à la base de données
 from dt_ducklake_manager import DuckLakeConnector
 
-# Helpers DuckLake partagés (création puis upsert, attribution des changements)
-from ..storage.ducklake.tables import (
+# Utilitaires de tables DuckLake (création puis upsert, nom de la table de faits)
+from dt_ducklake_manager.tables import (
+    FACT_TABLE,
     WriteResult,
-    _written_key_groups,
     write_dataframe_with_report,
 )
+from dt_ducklake_manager.utils import quote_ident, quote_literal
 
 # Importation des modules de connexion
 from ..storage.json import Loader, Saver
@@ -85,6 +86,8 @@ _REGISTRY_ROOT = REGISTRY_ROOT
 _INLINING_OPTION = "data_inlining_row_limit"
 # Colonne technique identifiant la requête d'origine d'une clé dans un lot
 _ITEM_COLUMN = "__statflows_item"
+# Types de changement DuckLake décrivant l'état écrit d'une ligne
+_WRITTEN_CHANGES = ("insert", "update_postimage")
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -150,6 +153,72 @@ def _primary_keys(
     """
     # Résolution partagée avec le garde-fou appliqué après la récupération
     return resolve_key_columns(structure, df_columns)
+
+
+# Fonction d'attribution des lignes écrites entre deux snapshots à des lots de clés
+def _written_key_groups(
+    conn: duckdb.DuckDBPyConnection,
+    catalog_alias: str,
+    schema: str,
+    start_snapshot: int,
+    end_snapshot: int,
+    keys: pd.DataFrame,
+    primary_keys: list[str],
+    group_column: str,
+    *,
+    table: str = FACT_TABLE,
+) -> set[Any]:
+    """Return the groups of ``keys`` whose rows were written in a snapshot range.
+
+    Joins the inserted and updated rows of ``ducklake_table_changes`` between
+    ``start_snapshot`` and ``end_snapshot`` (both inclusive) with ``keys`` on
+    the primary keys. Used to tell, within a batch of several queries written
+    in one transaction, which queries actually changed data.
+
+    Args:
+        conn: Open DuckLake connection.
+        catalog_alias: Alias under which the catalog is attached.
+        schema: Schema of the table.
+        start_snapshot: First snapshot of the range (inclusive).
+        end_snapshot: Last snapshot of the range (inclusive).
+        keys: DataFrame holding ``primary_keys`` and ``group_column``.
+        primary_keys: Primary-key columns.
+        group_column: Column of ``keys`` identifying each group.
+        table: Table to inspect. Defaults to the DuckLake fact table.
+
+    Returns:
+        Distinct values of ``group_column`` having at least one written row.
+
+    Raises:
+        duckdb.Error: If the change feed cannot be read or joined.
+
+    Examples:
+        >>> keys = pd.DataFrame({"geo": ["FR", "DE"], "__statflows_item": [0, 1]})
+        >>> _written_key_groups(
+        ...     conn, "db", "namq_10_gdp", 4, 4, keys, ["geo"], "__statflows_item"
+        ... )  # doctest: +SKIP
+        {0}
+    """
+    # Enregistrement des clés comme vue temporaire
+    view_name = "_statflows_written_keys"
+    join_condition = " AND ".join(
+        f"c.{quote_ident(k)} = k.{quote_ident(k)}" for k in primary_keys
+    )
+    change_types = ", ".join(quote_literal(t) for t in _WRITTEN_CHANGES)
+    conn.register(view_name, keys)
+    try:
+        rows = conn.execute(
+            f"SELECT DISTINCT k.{quote_ident(group_column)} "
+            f"FROM ducklake_table_changes({quote_literal(catalog_alias)}, "
+            f"{quote_literal(schema)}, {quote_literal(table)}, "
+            f"{start_snapshot}, {end_snapshot}) c "
+            f"JOIN {view_name} k ON {join_condition} "
+            f"WHERE c.change_type IN ({change_types})"
+        ).fetchall()
+    finally:
+        # Suppression de la vue, succès comme échec
+        conn.unregister(view_name)
+    return {value for (value,) in rows}
 
 
 # Fonction de conversion d'une valeur en représentation JSON-sérialisable
@@ -452,7 +521,9 @@ class SDMXDownloader:
             queries once this much wall-clock time has elapsed. ``None``
             disables the deadline.
         categorical_threshold: ``categorical_threshold`` forwarded to
-            dt_ducklake_manager. ``None`` (default) disables dimension tables.
+            dt_ducklake_manager: maximum number of distinct values for a column
+            to be flagged categorical in ``metadata`` when it is created.
+            ``None`` (default) flags no column.
         bucket: Optional S3 bucket name. When provided, the structure and
             last-download JSON registries are read from and written to S3
             (the registry paths are used as object keys); when ``None``
@@ -493,7 +564,7 @@ class SDMXDownloader:
             several queries is the concatenation of their DataFrames,
             deduplicated on the primary key (last query wins) before writing.
         update_options: Forwarded to
-            :func:`~statflows.storage.ducklake.tables.write_dataframe`, then to
+            :func:`~dt_ducklake_manager.tables.write_dataframe`, then to
             ``DatabaseUpdater.update_database`` (e.g. ``allow_new_columns``).
             Post-commit compaction follows the library default; pass
             ``{"compact_after_update": False}`` to disable it per batch.
@@ -1181,7 +1252,7 @@ class SDMXDownloader:
 
         Resolves the primary keys from the dataflow structure, then delegates the
         create-then-upsert logic to the shared
-        :func:`statflows.storage.ducklake.tables.write_dataframe_with_report`.
+        :func:`dt_ducklake_manager.tables.write_dataframe_with_report`.
 
         Args:
             conn: Open DuckLake connection.
@@ -1191,7 +1262,7 @@ class SDMXDownloader:
             dataflow: Dataflow identifier (for logging).
 
         Returns:
-            The :class:`~statflows.storage.ducklake.tables.WriteResult`: whether
+            The :class:`~dt_ducklake_manager.tables.WriteResult`: whether
             the schema was created, and the operation report (rows actually
             inserted or updated, snapshots).
 

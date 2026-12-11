@@ -496,8 +496,8 @@ wheels = [
 
 [[package]]
 name = "dt-ducklake-manager"
-version = "0.6.1"
-source = { git = "https://github.com/qbolliet/dt-ducklake-manager?tag=v0.6.1#d06d341040e4faae40355c66a626408910c0fbab" }
+version = "0.7.0"
+source = { git = "https://github.com/qbolliet/dt-ducklake-manager?tag=v0.7.0#b8cc9716fcca539e7495cc76881660fe99a07e21" }
 dependencies = [
     { name = "duckdb" },
     { name = "narwhals" },
@@ -1470,7 +1470,7 @@ wheels = [
 
 [[package]]
 name = "statflows"
-version = "0.4.0"
+version = "0.4.1"
 source = { editable = "." }
 dependencies = [
     { name = "pandas" },
@@ -1523,8 +1523,8 @@ docs = [
 requires-dist = [
     { name = "boto3", marker = "extra == 'all'", specifier = ">=1.43.34" },
     { name = "boto3", marker = "extra == 's3'", specifier = ">=1.43.34" },
-    { name = "dt-ducklake-manager", marker = "extra == 'all'", git = "https://github.com/qbolliet/dt-ducklake-manager?tag=v0.6.1" },
-    { name = "dt-ducklake-manager", marker = "extra == 'ducklake'", git = "https://github.com/qbolliet/dt-ducklake-manager?tag=v0.6.1" },
+    { name = "dt-ducklake-manager", marker = "extra == 'all'", git = "https://github.com/qbolliet/dt-ducklake-manager?tag=v0.7.0" },
+    { name = "dt-ducklake-manager", marker = "extra == 'ducklake'", git = "https://github.com/qbolliet/dt-ducklake-manager?tag=v0.7.0" },
     { name = "duckdb", marker = "extra == 'all'", specifier = ">=2.0" },
     { name = "duckdb", marker = "extra == 'ducklake'", specifier = ">=2.0" },
     { name = "openpyxl", marker = "extra == 'all'", specifier = ">=3.1" },
