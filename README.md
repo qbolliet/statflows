@@ -38,8 +38,7 @@ Full documentation: <https://qbolliet.github.io/statflows/>.
 - **`statflows.storage`** — `S3Connection` (shared `boto3` / `s3fs` session) and
   `statflows.storage.json` (`Loader` / `Saver` for JSON registries, local or on
   S3). The DuckLake table helpers (`write_dataframe`, `changes_since`…) live in
-  `dt_ducklake_manager.tables`; `statflows.storage.ducklake.tables` is a
-  deprecated alias of it, removed in the next minor release.
+  `dt_ducklake_manager.tables`.
 <!-- --8<-- [end:overview] -->
 
 ## Installation
@@ -65,17 +64,15 @@ pip install "statflows[all] @ git+https://github.com/qbolliet/statflows"
 |--------------|-----------------------------|-------------------------------------------------------------------------|
 | *(base)*     | `requests`, `pandas`, `pyarrow`, `pyyaml` | clients, one-off queries, parsing, JSON registries **locally** |
 | `s3`         | `boto3`, `s3fs`             | reading/writing JSON registries **on a bucket** (`Loader`/`Saver` with `bucket=...`, `download_updates` with `bucket=...`) |
-| `ducklake`   | `duckdb`, `dt-ducklake-manager` | `statflows.core.download`, the deprecated alias `statflows.storage.ducklake.tables` |
+| `ducklake`   | `duckdb`, `dt-ducklake-manager` | `statflows.core.download` |
 | `all`        | union                       | —                                                                       |
 
 The core (`import statflows`, `statflows.core`, `statflows.sources`,
 `statflows.storage`) can be imported without any extra. `statflows.storage.json`
 (`Loader` / `Saver`) can be imported and works **locally** without the `s3`
 extra; a call with `bucket=...` without `boto3` installed raises an explicit
-`ImportError`. `statflows.core.download` and the
-deprecated alias `statflows.storage.ducklake.tables` are only loaded through an
-explicit import; without the `ducklake` extra, the alias imports but each
-re-exported helper raises an explicit `ImportError`.
+`ImportError`. `statflows.core.download` is only loaded through an explicit
+import, and requires the `ducklake` extra.
 <!-- --8<-- [end:installation] -->
 
 ## Examples
@@ -387,8 +384,7 @@ uv run pytest --cov --cov-report=html   # HTML report in htmlcov/
 Test layout:
 
 - `tests/unit/` — unit tests, mirroring the package (`core/`, `sources/`,
-  `storage/json/`, `storage/ducklake/`): pure logic and local I/O, no external
-  service.
+  `storage/json/`): pure logic and local I/O, no external service.
 - `tests/integration/` — end-to-end against `moto` (S3) and a file-based
   DuckLake catalog; every test there is marked `integration`.
 - `tests/utils/` — shared test functions and classes.

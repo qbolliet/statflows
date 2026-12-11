@@ -55,17 +55,6 @@ def test_storage_json_importable_without_s3_extra() -> None:
     assert callable(Loader) and callable(Saver)
 
 
-def test_ducklake_subpackage_importable_without_the_extra() -> None:
-    # Alias déprécié : ``dt_ducklake_manager`` n'est importé qu'à l'accès d'un nom
-    # réexporté, le module s'importe donc toujours (avec un avertissement).
-    with pytest.warns(DeprecationWarning):
-        sys.modules.pop("statflows.storage.ducklake.tables", None)
-        import statflows.storage.ducklake.tables as tables
-
-    assert tables.TIME_COLUMN == "TIME_PERIOD"
-    assert callable(tables.changes_since)
-
-
 def test_extra_bearing_modules_are_not_imported_eagerly(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -77,4 +66,3 @@ def test_extra_bearing_modules_are_not_imported_eagerly(
     importlib.import_module("statflows")
 
     assert "statflows.core.download" not in sys.modules
-    assert "statflows.storage.ducklake.tables" not in sys.modules
