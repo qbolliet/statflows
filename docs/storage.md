@@ -19,22 +19,12 @@ see [`S3Connection`][statflows.storage._connection.S3Connection].
 
 ## DuckLake helpers
 
-With the `ducklake` extra, `statflows.storage.ducklake.tables` provides
-[`write_dataframe`][statflows.storage.ducklake.tables.write_dataframe]: it creates
-the schema on the first call (returns `True`) and upserts by primary key on the
-following ones (returns `False`), leaving rows that are not supplied untouched.
-[`fact_table_exists`][statflows.storage.ducklake.tables.fact_table_exists] tells
-whether a schema's fact table already exists.
-[`write_dataframe_with_report`][statflows.storage.ducklake.tables.write_dataframe_with_report]
-does the same write and also returns the `dt-ducklake-manager` operation report,
-whose `rows_changed` tells an effective write from an upsert of unchanged values.
-
-[`changes_since`][statflows.storage.ducklake.tables.changes_since] summarises the
-rows inserted, updated and deleted in a table since a snapshot, with the
-smallest `TIME_PERIOD` touched and, on request (`key_columns`), the distinct
-slices touched, optionally up to a pinned snapshot
-([`current_snapshot`][statflows.storage.ducklake.tables.current_snapshot]): see
-[Conditioning downstream steps](downloads.md#conditioning-downstream-steps).
-
-The schema layout (fact table, `metadata`, `dataset_metadata`) is the one of
-[dt-ducklake-manager](https://qbolliet.github.io/dt-ducklake-manager/).
+The DuckLake table helpers — `write_dataframe` / `write_dataframe_with_report`
+(create the schema on the first call, upsert by primary key afterwards),
+`fact_table_exists`, `current_snapshot` and `changes_since` (rows changed since a
+snapshot) — belong to `dt-ducklake-manager`, which owns the schema layout they
+write (fact table, `metadata`, `dataset_metadata`). Import them from
+`dt_ducklake_manager.tables` (`ducklake` extra); see its
+[table helpers guide](https://qbolliet.github.io/dt-ducklake-manager/tables/). The download orchestrator writes through
+them, and [Conditioning downstream steps](downloads.md#conditioning-downstream-steps)
+shows how a downstream step reads the change feed.

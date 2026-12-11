@@ -118,14 +118,15 @@ information for the run just finished.
 
 The registry tells *whether* a query changed. To know *what* to recompute,
 read DuckLake's change feed with
-[`changes_since`][statflows.storage.ducklake.tables.changes_since], from a
+[`changes_since`](https://qbolliet.github.io/dt-ducklake-manager/api/tables/changes_since/) of
+`dt-ducklake-manager`, from a
 **watermark owned by the downstream step** — the snapshot it last processed:
 
 ```python
-from statflows.storage.ducklake.tables import changes_since
+from dt_ducklake_manager.tables import changes_since
 
 watermark = load_my_watermark()  # None on the first run
-changes = changes_since(conn, "db", "namq_10_gdp", watermark)
+changes = changes_since(conn, "db", "namq_10_gdp", watermark, time_column="TIME_PERIOD")
 if changes.modified:
     recompute(start_period=changes.min_time_period)  # earliest period touched
     save_my_watermark(changes.current_snapshot)  # only once the step succeeded
@@ -133,7 +134,9 @@ if changes.modified:
 
 Because the watermark belongs to the consumer, a skipped or failed downstream
 run loses nothing: the next call covers every snapshot since. A snapshot that
-only stamped metadata (an unchanged upsert) counts as no change.
+only stamped metadata (an unchanged upsert) counts as no change. The time column
+is an explicit argument: pass the SDMX time dimension, `TIME_PERIOD`, to get
+`min_time_period` (without `time_column`, it is `None`).
 
 ### Touched slices and pinned reads
 
@@ -143,7 +146,7 @@ distinct values of the columns defining them with `key_columns`, and pin the
 upper bound of the changes to the snapshot the step reads at:
 
 ```python
-from statflows.storage.ducklake.tables import changes_since, current_snapshot
+from dt_ducklake_manager.tables import changes_since, current_snapshot
 
 pinned = current_snapshot(conn, "db")  # read every input AT (VERSION => pinned)
 changes = changes_since(
