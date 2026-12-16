@@ -89,5 +89,5 @@ class S3Saver(S3Connection):
         if self.s3_package == "boto3":
             self.s3.put_object(Bucket=bucket, Key=key, Body=body)
         elif self.s3_package == "s3fs":
-            with self.s3.open(f"{bucket}/{key}", "w") as s3_file:
+            with self.s3.open(f"{bucket}/{key}", "w", encoding="utf-8") as s3_file:
                 s3_file.write(body)

@@ -82,5 +82,5 @@ class S3Loader(S3Connection):
             s3_file = self.s3.get_object(Bucket=bucket, Key=key)["Body"]
             return json.load(s3_file, **kwargs)
         elif self.s3_package == "s3fs":
-            with self.s3.open(f"{bucket}/{key}", "r") as s3_file:
+            with self.s3.open(f"{bucket}/{key}", "r", encoding="utf-8") as s3_file:
                 return json.load(s3_file, **kwargs)

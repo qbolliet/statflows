@@ -82,8 +82,10 @@ class Loader(S3Loader):
             ValueError: If the file extension is not ``.json``.
             FileNotFoundError: If the local file doesn't exist and ``missing_ok``
                 is ``False``.
-            botocore.exceptions.ClientError: If there are S3 access issues and
-                ``missing_ok`` is ``False``.
+            botocore.exceptions.ClientError: If there are S3 access issues with
+                ``boto3`` and ``missing_ok`` is ``False``.
+            OSError: Same case with ``s3fs`` (``FileNotFoundError`` for a
+                missing object).
 
         Examples:
             Load JSON from S3:
@@ -132,7 +134,8 @@ class Loader(S3Loader):
 
             try:
                 return super().load(bucket=bucket, key=key, **kwargs)
-            except ClientError:
+            # ``s3fs`` traduit l'absence d'objet en ``FileNotFoundError``
+            except (ClientError, FileNotFoundError):
                 return None
         # Cas du chargement en local
         else:

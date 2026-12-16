@@ -289,7 +289,7 @@ def test_s3fs_load_reads_through_open(s3fs_class: MagicMock) -> None:
     )
 
     assert result == {"a": 1}
-    fs.open.assert_called_once_with("b/dir/reg.json", "r")
+    fs.open.assert_called_once_with("b/dir/reg.json", "r", encoding="utf-8")
 
 
 def test_s3fs_save_writes_through_open(s3fs_class: MagicMock) -> None:
@@ -300,7 +300,7 @@ def test_s3fs_save_writes_through_open(s3fs_class: MagicMock) -> None:
         "dir/reg.json", {"a": 1}, bucket="b", endpoint_url="https://x.test"
     )
 
-    fs.open.assert_called_once_with("b/dir/reg.json", "w")
+    fs.open.assert_called_once_with("b/dir/reg.json", "w", encoding="utf-8")
     handle.write.assert_called_once_with(json.dumps({"a": 1}))
 
 
