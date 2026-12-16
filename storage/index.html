@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../fr/storage/" hreflang="fr">
+        
       
       
       <link rel="icon" href="../assets/logo.svg">
@@ -151,6 +155,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../fr/storage/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -2438,174 +2468,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/write_dataframe/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/write_dataframe_with_report/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe_with_report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/fact_table_exists/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fact_table_exists
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/changes_since/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    changes_since
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/current_snapshot/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    current_snapshot
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/TableChanges/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    TableChanges
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -2699,38 +2561,17 @@
 
 <h1 id="storage">Storage</h1>
 <h2 id="json-registries">JSON registries</h2>
-<p><code>statflows.storage.json</code> provides <a class="autorefs autorefs-internal" title="Loader" href="../api/storage/Loader/#statflows.storage.json.loader.Loader"><code>Loader</code></a>
-and <a class="autorefs autorefs-internal" title="Saver" href="../api/storage/Saver/#statflows.storage.json.saver.Saver"><code>Saver</code></a>, which read and write JSON
-documents either on the local filesystem or, when <code>bucket=...</code> is given, on S3.</p>
+<p><code>statflows.storage.json</code> provides <a class="autorefs autorefs-internal" title="Loader" href="../api/storage/Loader/#statflows.storage.json.loader.Loader"><code>Loader</code></a> and <a class="autorefs autorefs-internal" title="Saver" href="../api/storage/Saver/#statflows.storage.json.saver.Saver"><code>Saver</code></a>, which read and write JSON documents on the local filesystem or, when <code>bucket=...</code> is provided, on S3.</p>
 <ul>
-<li>the target path must end with <code>.json</code>;</li>
-<li>local writes are <strong>atomic</strong> (temporary file then rename);</li>
-<li><code>Loader.load(..., missing_ok=True)</code> returns <code>None</code> for a missing object instead
-  of raising — convenient for a first run — but still raises on a malformed file;</li>
+<li>The target path must end with <code>.json</code>.</li>
+<li>Local writes are <strong>atomic</strong> (temporary file then rename).</li>
+<li><code>Loader.load(..., missing_ok=True)</code> returns <code>None</code> for a missing object instead of raising an exception. This option is convenient on a first run, but an error is still raised for a malformed file.</li>
 <li><code>Saver.save(..., indent=..., ensure_ascii=...)</code> forwards its options to <code>json.dump</code>.</li>
 </ul>
-<p>S3 access requires the <code>s3</code> extra. Credentials are read from the standard
-<code>AWS_*</code> environment variables (<code>AWS_S3_ENDPOINT</code>, <code>AWS_ACCESS_KEY_ID</code>,
-<code>AWS_SECRET_ACCESS_KEY</code>, <code>AWS_SESSION_TOKEN</code>) or passed as keyword arguments;
-see <a class="autorefs autorefs-internal" title="S3Connection" href="../api/storage/S3Connection/#statflows.storage._connection.S3Connection"><code>S3Connection</code></a>.</p>
+<p>S3 access requires the <code>s3</code> extra. The credentials are read from the standard <code>AWS_*</code> environment variables (<code>AWS_S3_ENDPOINT</code>, <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>, <code>AWS_SESSION_TOKEN</code>) or passed as keyword arguments. The <a class="autorefs autorefs-internal" title="S3Connection" href="../api/storage/S3Connection/#statflows.storage._connection.S3Connection"><code>S3Connection</code></a> class details these options.</p>
 <h2 id="ducklake-helpers">DuckLake helpers</h2>
-<p>With the <code>ducklake</code> extra, <code>statflows.storage.ducklake.tables</code> provides
-<a class="autorefs autorefs-internal" title="write_dataframe" href="../api/storage/write_dataframe/#statflows.storage.ducklake.tables.write_dataframe"><code>write_dataframe</code></a>: it creates
-the schema on the first call (returns <code>True</code>) and upserts by primary key on the
-following ones (returns <code>False</code>), leaving rows that are not supplied untouched.
-<a class="autorefs autorefs-internal" title="fact_table_exists" href="../api/storage/fact_table_exists/#statflows.storage.ducklake.tables.fact_table_exists"><code>fact_table_exists</code></a> tells
-whether a schema's fact table already exists.
-<a class="autorefs autorefs-internal" title="write_dataframe_with_report" href="../api/storage/write_dataframe_with_report/#statflows.storage.ducklake.tables.write_dataframe_with_report"><code>write_dataframe_with_report</code></a>
-does the same write and also returns the <code>dt-ducklake-manager</code> operation report,
-whose <code>rows_changed</code> tells an effective write from an upsert of unchanged values.</p>
-<p><a class="autorefs autorefs-internal" title="changes_since" href="../api/storage/changes_since/#statflows.storage.ducklake.tables.changes_since"><code>changes_since</code></a> summarises the
-rows inserted, updated and deleted in a table since a snapshot, with the
-smallest <code>TIME_PERIOD</code> touched and, on request (<code>key_columns</code>), the distinct
-slices touched, optionally up to a pinned snapshot
-(<a class="autorefs autorefs-internal" title="current_snapshot" href="../api/storage/current_snapshot/#statflows.storage.ducklake.tables.current_snapshot"><code>current_snapshot</code></a>): see
-<a href="../downloads/#conditioning-downstream-steps">Conditioning downstream steps</a>.</p>
-<p>The schema layout (fact table, <code>metadata</code>, <code>dataset_metadata</code>) is the one of
-<a href="https://qbolliet.github.io/dt-ducklake-manager/">dt-ducklake-manager</a>.</p>
+<p>The DuckLake table helpers belong to <code>dt-ducklake-manager</code>, which owns the schema layout they write (fact table, <code>metadata</code>, <code>dataset_metadata</code>). They include <code>write_dataframe</code> and <code>write_dataframe_with_report</code> (schema creation on the first call, then upsert by primary key), <code>fact_table_exists</code>, <code>current_snapshot</code> and <code>changes_since</code> (rows changed since a snapshot).</p>
+<p>They are imported from <code>dt_ducklake_manager.tables</code> (<code>ducklake</code> extra). The <a href="https://qbolliet.github.io/dt-ducklake-manager/tables/">table helpers guide</a> describes them. The download orchestrator writes through them, and the <a href="../downloads/#conditioning-downstream-steps">Conditioning downstream steps</a> section shows how a downstream step reads the change feed.</p>
 
 
 

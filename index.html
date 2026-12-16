@@ -18,6 +18,10 @@
       
       
         
+          <link rel="alternate" href="/statflows/" hreflang="en">
+        
+          <link rel="alternate" href="/statflows/fr/" hreflang="fr">
+        
       
       
       <link rel="icon" href="assets/logo.svg">
@@ -149,6 +153,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/statflows/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/statflows/fr/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -2436,174 +2466,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="api/storage/write_dataframe/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="api/storage/write_dataframe_with_report/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe_with_report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="api/storage/fact_table_exists/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fact_table_exists
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="api/storage/changes_since/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    changes_since
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="api/storage/current_snapshot/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    current_snapshot
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="api/storage/TableChanges/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    TableChanges
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -2696,41 +2558,23 @@
 
 
 <h1 id="statflows">statflows</h1>
-<p>This package provides a set of statistical API clients (Eurostat, OECD, COMTRADE, UNSD) and an incremental download orchestrator that makes it possible to industrialise the download and update tracking of databases. For data providers that use SDMX, a common software structure is shared; it is adapted for the other providers.</p>
+<p>This package provides statistical API clients (Eurostat, OECD, COMTRADE, UNSD) and an incremental download orchestrator. The orchestrator industrialises the download of databases and the tracking of their updates. Data providers that use SDMX share a common software structure. This structure is adapted to the other providers.</p>
 <h2 id="what-the-package-does">What the package does</h2>
+<p>The package is made of four subpackages.</p>
 <ul>
-<li><strong><code>statflows.sources</code></strong> — one client per provider: <code>EurostatClient</code>,
-  <code>OECDClient</code> (SDMX 2.1 / 3.0), <code>ComtradeClient</code> and <code>UNSDClient</code>. Each client
-  builds its URLs from the structure of the <em>dataflow</em>, applies the provider's
-  own <em>rate limiting</em>, parses the response (CSV / SDMX-JSON / SDMX-ML) and
-  returns a <code>pandas.DataFrame</code>.</li>
-<li><strong><code>statflows.core</code></strong> — the shared foundation: HTTP client (<code>APIClient</code>),
-  <em>rate limiters</em>, a registry of <em>dataflow</em> structures, structured execution
-  reports (<code>DownloadReport</code>, <code>QueryReport</code>), the <code>ClientFactory</code> (picklable
-  recipe building a client from a provider alias or a dotted path, with
-  validated options and hidden credentials) / <code>build_client</code> /
-  <code>build_queries</code> / <code>filter_codes</code> factories, and <code>codelist_frame</code> (codelists
-  with labels, Eurostat and Comtrade).</li>
-<li><strong><code>statflows.core.download</code></strong> — the <code>download_updates</code> / <code>SDMXDownloader</code>
-  orchestrator: for a list of queries, a first <strong>full</strong> download of the missing
-  series, then an <strong>incremental</strong> download of the series already present,
-  writing to a DuckLake catalog (one schema per <em>dataflow</em>), and maintaining a
-  JSON registry of last-download dates — as a single file or sharded, readable
-  through <code>iter_registry_entries</code> — with optional buffering of the registry and
-  of the writes (see "Performance and volume").</li>
-<li><strong><code>statflows.storage</code></strong> — <code>S3Connection</code> (shared <code>boto3</code> / <code>s3fs</code> session) and
-  <code>statflows.storage.json</code> (<code>Loader</code> / <code>Saver</code> for JSON registries, local or on
-  S3). <code>statflows.storage.ducklake.tables</code> provides the <code>write_dataframe</code> helper
-  (schema creation on the first call, upsert by primary key afterwards).</li>
+<li><strong><code>statflows.sources</code></strong> groups the <code>EurostatClient</code>, <code>OECDClient</code>, <code>ComtradeClient</code> and <code>UNSDClient</code> clients. Each client builds its URLs from the structure of the <em>dataflow</em>, applies the rate limiting of its provider, parses the response (CSV, SDMX-JSON or SDMX-ML) and returns a <code>pandas.DataFrame</code>. The SDMX clients support versions 2.1 and 3.0 of the API.</li>
+<li><strong><code>statflows.core</code></strong> forms the shared foundation. It contains the HTTP client (<code>APIClient</code>), the <em>rate limiters</em>, a registry of <em>dataflow</em> structures and structured execution reports (<code>DownloadReport</code>, <code>QueryReport</code>). It also provides the <code>build_client</code>, <code>build_queries</code>, <code>filter_codes</code> and <code>codelist_frame</code> functions (codelists with their labels, for Eurostat and Comtrade). <code>ClientFactory</code> is a picklable recipe that builds a client from a provider alias or a dotted path. It validates the options and hides the credentials.</li>
+<li><strong><code>statflows.core.download</code></strong> contains the <code>download_updates</code> / <code>SDMXDownloader</code> orchestrator. For a list of queries, it first runs a <strong>full</strong> download of the missing series, then an <strong>incremental</strong> download of the series already present. It writes to a DuckLake catalog (one schema per <em>dataflow</em>) and maintains a JSON registry of last-download dates. This registry is a single file or a sharded one, and <code>iter_registry_entries</code> reads it. The orchestrator can also buffer the writes of the registry and of the catalog (see "Performance and volume").</li>
+<li><strong><code>statflows.storage</code></strong> contains <code>S3Connection</code> (a shared <code>boto3</code> / <code>s3fs</code> session) and <code>statflows.storage.json</code> (<code>Loader</code> and <code>Saver</code> for JSON registries, local or on S3). The DuckLake table helpers (<code>write_dataframe</code>, <code>changes_since</code>...) live in <code>dt_ducklake_manager.tables</code>.</li>
 </ul>
 <h2 id="where-to-go-next">Where to go next</h2>
 <ul>
-<li><a href="getting-started/">Getting started</a> — installation and runnable examples.</li>
-<li><a href="providers/">Data providers</a> — the four clients and what they have in common.</li>
-<li><a href="downloads/">Incremental downloads</a> — how <code>download_updates</code> works.</li>
-<li><a href="performance/">Performance and volume</a> — buffering and sharding for tens of thousands of queries.</li>
-<li><a href="storage/">Storage</a> — JSON registries, S3 and DuckLake helpers.</li>
-<li><a href="api/core/APIClient/">API Documentation</a> — the implementation reference.</li>
+<li>The <a href="getting-started/">Getting started</a> page covers the installation and runnable examples.</li>
+<li>The <a href="providers/">Data providers</a> page describes the four clients and what they have in common.</li>
+<li>The <a href="downloads/">Incremental downloads</a> page explains how <code>download_updates</code> works.</li>
+<li>The <a href="performance/">Performance and volume</a> page describes the buffering and the sharding used for tens of thousands of queries.</li>
+<li>The <a href="storage/">Storage</a> page covers the JSON registries, S3 and the DuckLake helpers.</li>
+<li>The <a href="api/core/APIClient/">API Documentation</a> section gives the implementation reference.</li>
 </ul>
 
 

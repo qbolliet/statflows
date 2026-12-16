@@ -1,0 +1,3064 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Statistical API clients (Eurostat, OECD, COMTRADE, UNSD) and incremental download orchestrator">
+      
+      
+      
+        <link rel="canonical" href="https://qbolliet.github.io/statflows/fr/api/core/filter_codes/">
+      
+      
+        <link rel="prev" href="../build_queries/">
+      
+      
+        <link rel="next" href="../codelist_frame/">
+      
+      
+        
+          <link rel="alternate" href="../../../../api/core/filter_codes/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="fr">
+        
+      
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>filter_codes - statflows</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#statflows.core.factory.filter_codes" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../" title="statflows" class="md-header__button md-logo" aria-label="statflows" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            statflows
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              filter_codes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../api/core/filter_codes/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/qbolliet/statflows" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="statflows" class="md-nav__button md-logo" aria-label="statflows" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    statflows
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/qbolliet/statflows" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Présentation du package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Démarrage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fournisseurs de données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../downloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Téléchargements incrémentaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance et volume
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stockage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation de l'API (en anglais)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation de l'API (en anglais)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    core
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APIClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AbstractSDMXClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AbstractSDMXClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FreshnessCheckMixin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FreshnessCheckMixin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download_updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download_updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDMXDownloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDMXDownloader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ClientFactory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClientFactory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build_client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    build_client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build_queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    build_queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    filter_codes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    filter_codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(available)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;available
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(include)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;include
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(exclude)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;exclude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(include_regex)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;include_regex
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(exclude_regex)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;exclude_regex
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codelist_frame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    codelist_frame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDMXQueryRequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDMXQueryRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RateLimiter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RateLimiter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CompositeRateLimiter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CompositeRateLimiter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build_rate_limiter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    build_rate_limiter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RegistryEntry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RegistryEntry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iter_registry_entries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    iter_registry_entries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DownloadReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DownloadReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../QueryReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QueryReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FetchReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FetchReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HttpStats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HttpStats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RateLimitStats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RateLimitStats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FreshnessStats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FreshnessStats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDMXVersion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDMXVersion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DimensionAtObservation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DimensionAtObservation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StructureResourceType/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    StructureResourceType
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DuplicateHandling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuplicateHandling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDMXResponseFormat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDMXResponseFormat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDMXEndpointBuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDMXEndpointBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DimensionInfo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DimensionInfo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DataflowStructure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataflowStructure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DataflowStructureRegistry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataflowStructureRegistry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    sources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2_1" id="__nav_8_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eurostat
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    eurostat
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/eurostat/EurostatClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EurostatClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/eurostat/EurostatQueryRequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EurostatQueryRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/eurostat/EurostatQueryRequestV30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EurostatQueryRequestV30
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/eurostat/EurostatQueryRequestV21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EurostatQueryRequestV21
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/eurostat/EurostatEndpointBuilderV30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EurostatEndpointBuilderV30
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/eurostat/EurostatEndpointBuilderV21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EurostatEndpointBuilderV21
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/eurostat/EurostatResponseFormat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EurostatResponseFormat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2_2" id="__nav_8_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    oecd
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    oecd
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/oecd/OECDClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OECDClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/oecd/OECDQueryRequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OECDQueryRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/oecd/OECDEndpointBuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OECDEndpointBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/oecd/OECDEndpointBuilderV1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OECDEndpointBuilderV1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/oecd/OECDEndpointBuilderV2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OECDEndpointBuilderV2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/oecd/OECDResponseFormat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OECDResponseFormat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2_3" id="__nav_8_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    comtrade
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    comtrade
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/comtrade/ComtradeClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ComtradeClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/comtrade/ComtradeQueryRequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ComtradeQueryRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/comtrade/ComtradeResponseFormat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ComtradeResponseFormat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2_4" id="__nav_8_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    unsd
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    unsd
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/unsd/UNSDClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UNSDClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/unsd/UNSDCorrespondenceRequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UNSDCorrespondenceRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/unsd/UNSDResponseFormat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UNSDResponseFormat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../storage/S3Connection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3Connection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../storage/Loader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../storage/Saver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(available)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;available
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(include)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;include
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(exclude)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;exclude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(include_regex)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;include_regex
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statflows.core.factory.filter_codes(exclude_regex)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;exclude_regex
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../../" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Présentation du package
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../APIClient/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Documentation de l'API (en anglais)
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../APIClient/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    core
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<div class="doc doc-object doc-function">
+
+
+<h1 id="statflows.core.factory.filter_codes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">filter_codes</span>
+
+
+</h1>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">filter_codes</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="available (statflows.core.factory.filter_codes(available))" href="#statflows.core.factory.filter_codes(available)">available</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">],</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n"><a class="autorefs autorefs-internal" title="include (statflows.core.factory.filter_codes(include))" href="#statflows.core.factory.filter_codes(include)">include</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="exclude (statflows.core.factory.filter_codes(exclude))" href="#statflows.core.factory.filter_codes(exclude)">exclude</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="include_regex (statflows.core.factory.filter_codes(include_regex))" href="#statflows.core.factory.filter_codes(include_regex)">include_regex</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n"><a class="autorefs autorefs-internal" title="exclude_regex (statflows.core.factory.filter_codes(exclude_regex))" href="#statflows.core.factory.filter_codes(exclude_regex)">exclude_regex</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Filter a codelist by include/exclude lists and regular expressions.</p>
+<p>Selects the codes to keep when iterating a split dimension (e.g. the
+Eurostat <code>reporter</code> or <code>product</code> dimensions) to build the cartesian
+product of queries. The four criteria are applied in order and each is
+skipped when <code>None</code>:</p>
+<ol>
+<li><code>include</code> (list): keep only codes present in this list.</li>
+<li><code>include_regex</code>: keep only codes fully matching this pattern.</li>
+<li><code>exclude</code> (list): drop these codes.</li>
+<li><code>exclude_regex</code>: drop codes fully matching this pattern.</li>
+</ol>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="statflows.core.factory.filter_codes(available)" class="doc doc-heading doc-heading-parameter">                  <code>available</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Codes available in the dimension codelist.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="statflows.core.factory.filter_codes(include)" class="doc doc-heading doc-heading-parameter">                  <code>include</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Allow-list of codes; <code>None</code> keeps every available code.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="statflows.core.factory.filter_codes(exclude)" class="doc doc-heading doc-heading-parameter">                  <code>exclude</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Deny-list of codes; <code>None</code> removes nothing.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="statflows.core.factory.filter_codes(include_regex)" class="doc doc-heading doc-heading-parameter">                  <code>include_regex</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pattern a code must fully match to be kept (<code>re.fullmatch</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="statflows.core.factory.filter_codes(exclude_regex)" class="doc doc-heading doc-heading-parameter">                  <code>exclude_regex</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pattern that drops a code when fully matched.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sorted list of selected codes (deterministic, duplicates removed).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">filter_codes</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">... </span>    <span class="p">[</span><span class="s2">"00"</span><span class="p">,</span> <span class="s2">"27"</span><span class="p">,</span> <span class="s2">"2710"</span><span class="p">,</span> <span class="s2">"TOTAL"</span><span class="p">,</span> <span class="s2">"2710XX"</span><span class="p">,</span> <span class="s2">"271012"</span><span class="p">],</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>    <span class="n">include_regex</span><span class="o">=</span><span class="sa">r</span><span class="s2">"^(\d</span><span class="si">{2}</span><span class="s2">|\d</span><span class="si">{4}</span><span class="s2">|\d</span><span class="si">{6}</span><span class="s2">|\d</span><span class="si">{8}</span><span class="s2">)$"</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="n">exclude</span><span class="o">=</span><span class="p">[</span><span class="s2">"00"</span><span class="p">],</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">['27', '2710', '271012']</span>
+</span></code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>statflows/core/factory.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-538">538</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-539">539</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-540">540</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-541">541</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-542">542</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-543">543</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-544">544</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-545">545</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-546">546</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-547">547</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-548">548</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-549">549</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-550">550</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-551">551</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-552">552</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-553">553</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-554">554</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-555">555</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-556">556</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-557">557</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-558">558</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-559">559</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-560">560</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-561">561</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-562">562</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-563">563</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-564">564</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-565">565</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-566">566</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-567">567</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-568">568</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-569">569</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-570">570</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-571">571</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-572">572</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-573">573</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-574">574</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-575">575</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-576">576</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-577">577</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-578">578</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-579">579</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-580">580</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-581">581</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-582">582</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-583">583</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-584">584</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-585">585</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-586">586</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-587">587</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-588">588</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-589">589</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-590">590</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-591">591</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-592">592</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-593">593</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-594">594</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-595">595</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-596">596</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-597">597</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-598">598</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-599">599</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-600">600</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-601">601</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-602">602</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-603">603</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-604">604</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-605">605</a></span>
+<span class="normal"><a href="#statflows.core.factory.filter_codes--source--__codelineno-0-606">606</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="statflows.core.factory.filter_codes--source--__span-0-538"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-538" name="statflows.core.factory.filter_codes--source--__codelineno-0-538"></a><span class="k">def</span><span class="w"> </span><span class="nf">filter_codes</span><span class="p">(</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-539"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-539" name="statflows.core.factory.filter_codes--source--__codelineno-0-539"></a>    <span class="n">available</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-540"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-540" name="statflows.core.factory.filter_codes--source--__codelineno-0-540"></a>    <span class="n">include</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-541"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-541" name="statflows.core.factory.filter_codes--source--__codelineno-0-541"></a>    <span class="n">exclude</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-542"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-542" name="statflows.core.factory.filter_codes--source--__codelineno-0-542"></a>    <span class="n">include_regex</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-543"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-543" name="statflows.core.factory.filter_codes--source--__codelineno-0-543"></a>    <span class="n">exclude_regex</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-544"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-544" name="statflows.core.factory.filter_codes--source--__codelineno-0-544"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-545"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-545" name="statflows.core.factory.filter_codes--source--__codelineno-0-545"></a><span class="w">    </span><span class="sd">"""Filter a codelist by include/exclude lists and regular expressions.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-546"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-546" name="statflows.core.factory.filter_codes--source--__codelineno-0-546"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-547"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-547" name="statflows.core.factory.filter_codes--source--__codelineno-0-547"></a><span class="sd">    Selects the codes to keep when iterating a split dimension (e.g. the</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-548"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-548" name="statflows.core.factory.filter_codes--source--__codelineno-0-548"></a><span class="sd">    Eurostat ``reporter`` or ``product`` dimensions) to build the cartesian</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-549"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-549" name="statflows.core.factory.filter_codes--source--__codelineno-0-549"></a><span class="sd">    product of queries. The four criteria are applied in order and each is</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-550"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-550" name="statflows.core.factory.filter_codes--source--__codelineno-0-550"></a><span class="sd">    skipped when ``None``:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-551"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-551" name="statflows.core.factory.filter_codes--source--__codelineno-0-551"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-552"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-552" name="statflows.core.factory.filter_codes--source--__codelineno-0-552"></a><span class="sd">    1. ``include`` (list): keep only codes present in this list.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-553"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-553" name="statflows.core.factory.filter_codes--source--__codelineno-0-553"></a><span class="sd">    2. ``include_regex``: keep only codes fully matching this pattern.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-554"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-554" name="statflows.core.factory.filter_codes--source--__codelineno-0-554"></a><span class="sd">    3. ``exclude`` (list): drop these codes.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-555"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-555" name="statflows.core.factory.filter_codes--source--__codelineno-0-555"></a><span class="sd">    4. ``exclude_regex``: drop codes fully matching this pattern.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-556"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-556" name="statflows.core.factory.filter_codes--source--__codelineno-0-556"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-557"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-557" name="statflows.core.factory.filter_codes--source--__codelineno-0-557"></a><span class="sd">    Args:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-558"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-558" name="statflows.core.factory.filter_codes--source--__codelineno-0-558"></a><span class="sd">        available: Codes available in the dimension codelist.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-559"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-559" name="statflows.core.factory.filter_codes--source--__codelineno-0-559"></a><span class="sd">        include: Allow-list of codes; ``None`` keeps every available code.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-560"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-560" name="statflows.core.factory.filter_codes--source--__codelineno-0-560"></a><span class="sd">        exclude: Deny-list of codes; ``None`` removes nothing.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-561"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-561" name="statflows.core.factory.filter_codes--source--__codelineno-0-561"></a><span class="sd">        include_regex: Pattern a code must fully match to be kept (``re.fullmatch``).</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-562"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-562" name="statflows.core.factory.filter_codes--source--__codelineno-0-562"></a><span class="sd">        exclude_regex: Pattern that drops a code when fully matched.</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-563"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-563" name="statflows.core.factory.filter_codes--source--__codelineno-0-563"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-564"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-564" name="statflows.core.factory.filter_codes--source--__codelineno-0-564"></a><span class="sd">    Returns:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-565"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-565" name="statflows.core.factory.filter_codes--source--__codelineno-0-565"></a><span class="sd">        Sorted list of selected codes (deterministic, duplicates removed).</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-566"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-566" name="statflows.core.factory.filter_codes--source--__codelineno-0-566"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-567"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-567" name="statflows.core.factory.filter_codes--source--__codelineno-0-567"></a><span class="sd">    Examples:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-568"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-568" name="statflows.core.factory.filter_codes--source--__codelineno-0-568"></a><span class="sd">        &gt;&gt;&gt; filter_codes(</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-569"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-569" name="statflows.core.factory.filter_codes--source--__codelineno-0-569"></a><span class="sd">        ...     ["00", "27", "2710", "TOTAL", "2710XX", "271012"],</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-570"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-570" name="statflows.core.factory.filter_codes--source--__codelineno-0-570"></a><span class="sd">        ...     include_regex=r"^(\\d{2}|\\d{4}|\\d{6}|\\d{8})$",</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-571"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-571" name="statflows.core.factory.filter_codes--source--__codelineno-0-571"></a><span class="sd">        ...     exclude=["00"],</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-572"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-572" name="statflows.core.factory.filter_codes--source--__codelineno-0-572"></a><span class="sd">        ... )</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-573"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-573" name="statflows.core.factory.filter_codes--source--__codelineno-0-573"></a><span class="sd">        ['27', '2710', '271012']</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-574"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-574" name="statflows.core.factory.filter_codes--source--__codelineno-0-574"></a><span class="sd">    """</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-575"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-575" name="statflows.core.factory.filter_codes--source--__codelineno-0-575"></a>    <span class="c1"># Déduplication des codes disponibles</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-576"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-576" name="statflows.core.factory.filter_codes--source--__codelineno-0-576"></a>    <span class="n">selected</span> <span class="o">=</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">available</span><span class="p">}</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-577"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-577" name="statflows.core.factory.filter_codes--source--__codelineno-0-577"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-578"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-578" name="statflows.core.factory.filter_codes--source--__codelineno-0-578"></a>    <span class="c1"># Avertissement si des codes inclus sont absents de la codelist</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-579"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-579" name="statflows.core.factory.filter_codes--source--__codelineno-0-579"></a>    <span class="c1"># (diagnostic d'une codelist qui a évolué côté provider)</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-580"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-580" name="statflows.core.factory.filter_codes--source--__codelineno-0-580"></a>    <span class="k">if</span> <span class="n">include</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-581"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-581" name="statflows.core.factory.filter_codes--source--__codelineno-0-581"></a>        <span class="n">include_set</span> <span class="o">=</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">include</span><span class="p">}</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-582"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-582" name="statflows.core.factory.filter_codes--source--__codelineno-0-582"></a>        <span class="n">missing</span> <span class="o">=</span> <span class="n">include_set</span> <span class="o">-</span> <span class="n">selected</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-583"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-583" name="statflows.core.factory.filter_codes--source--__codelineno-0-583"></a>        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-584"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-584" name="statflows.core.factory.filter_codes--source--__codelineno-0-584"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-585"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-585" name="statflows.core.factory.filter_codes--source--__codelineno-0-585"></a>                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2"> included code(s) absent from the codelist: "</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-586"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-586" name="statflows.core.factory.filter_codes--source--__codelineno-0-586"></a>                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-587"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-587" name="statflows.core.factory.filter_codes--source--__codelineno-0-587"></a>            <span class="p">)</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-588"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-588" name="statflows.core.factory.filter_codes--source--__codelineno-0-588"></a>        <span class="c1"># Restriction à la liste d'inclusion</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-589"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-589" name="statflows.core.factory.filter_codes--source--__codelineno-0-589"></a>        <span class="n">selected</span> <span class="o">&amp;=</span> <span class="n">include_set</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-590"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-590" name="statflows.core.factory.filter_codes--source--__codelineno-0-590"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-591"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-591" name="statflows.core.factory.filter_codes--source--__codelineno-0-591"></a>    <span class="c1"># Restriction au motif d'inclusion</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-592"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-592" name="statflows.core.factory.filter_codes--source--__codelineno-0-592"></a>    <span class="k">if</span> <span class="n">include_regex</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-593"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-593" name="statflows.core.factory.filter_codes--source--__codelineno-0-593"></a>        <span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">include_regex</span><span class="p">)</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-594"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-594" name="statflows.core.factory.filter_codes--source--__codelineno-0-594"></a>        <span class="n">selected</span> <span class="o">=</span> <span class="p">{</span><span class="n">code</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">selected</span> <span class="k">if</span> <span class="n">pattern</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">code</span><span class="p">)}</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-595"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-595" name="statflows.core.factory.filter_codes--source--__codelineno-0-595"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-596"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-596" name="statflows.core.factory.filter_codes--source--__codelineno-0-596"></a>    <span class="c1"># Retrait de la liste d'exclusion</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-597"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-597" name="statflows.core.factory.filter_codes--source--__codelineno-0-597"></a>    <span class="k">if</span> <span class="n">exclude</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-598"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-598" name="statflows.core.factory.filter_codes--source--__codelineno-0-598"></a>        <span class="n">selected</span> <span class="o">-=</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">exclude</span><span class="p">}</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-599"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-599" name="statflows.core.factory.filter_codes--source--__codelineno-0-599"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-600"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-600" name="statflows.core.factory.filter_codes--source--__codelineno-0-600"></a>    <span class="c1"># Retrait du motif d'exclusion</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-601"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-601" name="statflows.core.factory.filter_codes--source--__codelineno-0-601"></a>    <span class="k">if</span> <span class="n">exclude_regex</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-602"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-602" name="statflows.core.factory.filter_codes--source--__codelineno-0-602"></a>        <span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">exclude_regex</span><span class="p">)</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-603"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-603" name="statflows.core.factory.filter_codes--source--__codelineno-0-603"></a>        <span class="n">selected</span> <span class="o">=</span> <span class="p">{</span><span class="n">code</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">selected</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">pattern</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">code</span><span class="p">)}</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-604"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-604" name="statflows.core.factory.filter_codes--source--__codelineno-0-604"></a>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-605"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-605" name="statflows.core.factory.filter_codes--source--__codelineno-0-605"></a>    <span class="c1"># Retour trié déterministe</span>
+</span><span id="statflows.core.factory.filter_codes--source--__span-0-606"><a id="statflows.core.factory.filter_codes--source--__codelineno-0-606" name="statflows.core.factory.filter_codes--source--__codelineno-0-606"></a>    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "navigation.sections", "navigation.path"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      
+    
+  </body>
+</html>

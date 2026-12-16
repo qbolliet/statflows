@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../fr/development/" hreflang="fr">
+        
       
       
       <link rel="icon" href="../assets/logo.svg">
@@ -151,6 +155,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../fr/development/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -486,6 +516,17 @@
     <span class="md-ellipsis">
       
         Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bilingual-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bilingual documentation
       
     </span>
   </a>
@@ -2438,174 +2479,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/write_dataframe/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/write_dataframe_with_report/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe_with_report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/fact_table_exists/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fact_table_exists
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/changes_since/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    changes_since
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/current_snapshot/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    current_snapshot
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/TableChanges/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    TableChanges
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -2659,6 +2532,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bilingual-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bilingual documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#language-conventions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2705,36 +2589,32 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>--cov<span class="w">                  </span><span class="c1"># with the coverage report (terminal)</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>--cov<span class="w"> </span>--cov-report<span class="o">=</span>html<span class="w">   </span><span class="c1"># HTML report in htmlcov/</span>
 </span></code></pre></div>
-<p>Test layout:</p>
+<p>The tests are organised in three folders.</p>
 <ul>
-<li><code>tests/unit/</code> — unit tests, mirroring the package (<code>core/</code>, <code>sources/</code>,
-  <code>storage/json/</code>, <code>storage/ducklake/</code>): pure logic and local I/O, no external
-  service.</li>
-<li><code>tests/integration/</code> — end-to-end against <code>moto</code> (S3) and a file-based
-  DuckLake catalog; every test there is marked <code>integration</code>.</li>
-<li><code>tests/utils/</code> — shared test functions and classes.</li>
+<li><code>tests/unit/</code> contains the unit tests, which mirror the package (<code>core/</code>, <code>sources/</code>, <code>storage/json/</code>). They cover pure logic and local I/O, with no external service.</li>
+<li><code>tests/integration/</code> contains the end-to-end tests against <code>moto</code> (S3) and a file-based DuckLake catalog. Every test there is marked <code>integration</code>.</li>
+<li><code>tests/utils/</code> contains the shared test functions and classes.</li>
 </ul>
-<p>DuckLake tests are skipped at collection time when <code>duckdb</code> /
-<code>dt_ducklake_manager</code> are missing; S3 tests when <code>moto</code> is missing.</p>
+<p>DuckLake tests are skipped at collection time when <code>duckdb</code> or <code>dt_ducklake_manager</code> are missing, and S3 tests when <code>moto</code> is missing.</p>
 <h2 id="documentation">Documentation</h2>
-<p>The site is built with <a href="https://www.mkdocs.org/">MkDocs</a> and the
-<a href="https://squidfunnel.github.io/mkdocs-material/">Material</a> theme; the API
-reference is generated from the Google-style docstrings by
-<a href="https://mkdocstrings.github.io/">mkdocstrings</a>. It is deployed to GitHub Pages
-by the <code>docs.yml</code> workflow on every push to <code>main</code>.</p>
+<p>The site is built with <a href="https://www.mkdocs.org/">MkDocs</a> and the <a href="https://squidfunnel.github.io/mkdocs-material/">Material</a> theme. The API reference is generated from the Google-style docstrings by <a href="https://mkdocstrings.github.io/">mkdocstrings</a>. The <code>docs.yml</code> workflow deploys it to GitHub Pages on every push to <code>main</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>docs
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>serve<span class="w">          </span><span class="c1"># live preview on http://127.0.0.1:8000</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict<span class="w"> </span><span class="c1"># static build in site/ (fails on any warning)</span>
 </span></code></pre></div>
+<p>The API pages under <code>docs/api/</code> are one-liners (<code>statflows.core.client.APIClient</code>). When a public symbol is added, its page must be created and listed in the <code>nav</code> of <code>mkdocs.yml</code>.</p>
+<h2 id="bilingual-documentation">Bilingual documentation</h2>
+<p>The pages that describe the package exist in English (<code>page.md</code>, the default language) and in French (<code>page.fr.md</code>). The <code>mkdocs-static-i18n</code> plugin publishes the site in English at the root and in French under <code>/fr/</code>. The API pages have no French version. The fallback to the default language publishes them in English in both versions of the site.</p>
+<p>The English pages <code>index</code>, <code>getting-started</code>, <code>performance</code> and <code>development</code> reuse excerpts of the README. A change to the README must therefore be carried over to the French version of these pages.</p>
+<p>The diagrams are draw.io files under <code>docs/assets/drawio/</code>, with one version per language (<code>&lt;name&gt;.drawio</code> and <code>&lt;name&gt;_fr.drawio</code>). Each draw.io page is 760 px wide and its text is at least 14 px tall. The following command exports a diagram to PNG at scale 2, which avoids blur.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>draw.io.exe<span class="w"> </span>--export<span class="w"> </span>--format<span class="w"> </span>png<span class="w"> </span>--scale<span class="w"> </span><span class="m">2</span><span class="w"> </span>--output<span class="w"> </span>docs/assets/images/&lt;name&gt;.png<span class="w"> </span>docs/assets/drawio/&lt;name&gt;.drawio
+</span></code></pre></div>
 <h2 id="language-conventions">Language conventions</h2>
 <ul>
-<li><strong>Code comments</strong> are written in French.</li>
-<li><strong>Docstrings</strong> (Google style) and the <strong>README / documentation site</strong> are
-  written in English.</li>
+<li><strong>Code comments</strong> are written in French, in nominal style ("Vérification des arguments", not "Vérifier les arguments").</li>
+<li><strong>Docstrings</strong> (Google style), the <strong>README</strong> and the <strong>English pages</strong> of the site are written in English.</li>
+<li>The <strong>French pages</strong> of the site are written in French, except the API pages, which stay in English.</li>
 </ul>
-<p>The API pages under <code>docs/api/</code> are one-liners (<code>statflows.core.client.APIClient</code>):
-when a public symbol is added, create its page and list it in the <code>nav</code> of
-<code>mkdocs.yml</code>.</p>
 
 
 

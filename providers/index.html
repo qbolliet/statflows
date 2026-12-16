@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../fr/providers/" hreflang="fr">
+        
       
       
       <link rel="icon" href="../assets/logo.svg">
@@ -151,6 +155,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../fr/providers/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -2482,174 +2512,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/write_dataframe/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/write_dataframe_with_report/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe_with_report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/fact_table_exists/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fact_table_exists
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/changes_since/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    changes_since
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/current_snapshot/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    current_snapshot
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/TableChanges/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    TableChanges
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -2786,10 +2648,7 @@
 
 
 <h1 id="data-providers">Data providers</h1>
-<p><code>statflows.sources</code> provides one client per provider. All of them inherit from
-<a class="autorefs autorefs-internal" title="APIClient" href="../api/core/APIClient/#statflows.core.client.APIClient"><code>APIClient</code></a> (HTTP session with retries,
-<code>close()</code>, context-manager support) and load their rate limit from
-<code>statflows/parameters/&lt;provider&gt;.json</code>.</p>
+<p>The <code>statflows.sources</code> subpackage provides one client per provider. All of them inherit from <a class="autorefs autorefs-internal" title="APIClient" href="../api/core/APIClient/#statflows.core.client.APIClient"><code>APIClient</code></a> (HTTP session with retries, <code>close()</code>, context-manager support) and load their rate limit from <code>statflows/parameters/&lt;provider&gt;.json</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2827,17 +2686,12 @@
 </tbody>
 </table>
 <h2 id="sdmx-providers-eurostat-oecd">SDMX providers (Eurostat, OECD)</h2>
-<p>Both clients derive from
-<a class="autorefs autorefs-internal" title="AbstractSDMXClient" href="../api/core/AbstractSDMXClient/#statflows.core.client.AbstractSDMXClient"><code>AbstractSDMXClient</code></a>. A request
-goes through the same pipeline:</p>
+<p>Both clients derive from <a class="autorefs autorefs-internal" title="AbstractSDMXClient" href="../api/core/AbstractSDMXClient/#statflows.core.client.AbstractSDMXClient"><code>AbstractSDMXClient</code></a>. A request always follows the same pipeline.</p>
 <ol>
-<li>the <strong>endpoint builder</strong> (<a class="autorefs autorefs-internal" title="SDMXEndpointBuilder" href="../api/core/SDMXEndpointBuilder/#statflows.core.sdmx.SDMXEndpointBuilder"><code>SDMXEndpointBuilder</code></a>)
-   builds the URL, headers and parameters for the chosen API version;</li>
-<li>the <strong>rate limiter</strong> blocks until the provider's quota allows the call;</li>
-<li>the response (CSV / SDMX-JSON / SDMX-ML) is <strong>parsed</strong> into a <code>pandas.DataFrame</code>;</li>
-<li>the <em>dataflow structure</em> (<a class="autorefs autorefs-internal" title="DataflowStructure" href="../api/core/DataflowStructure/#statflows.core.structures.DataflowStructure"><code>DataflowStructure</code></a>)
-   is cached in a <a class="autorefs autorefs-internal" title="DataflowStructureRegistry" href="../api/core/DataflowStructureRegistry/#statflows.core.structures.DataflowStructureRegistry"><code>DataflowStructureRegistry</code></a>,
-   which lets dimensions be given by <strong>name or position</strong>.</li>
+<li>The <strong>endpoint builder</strong> (<a class="autorefs autorefs-internal" title="SDMXEndpointBuilder" href="../api/core/SDMXEndpointBuilder/#statflows.core.sdmx.SDMXEndpointBuilder"><code>SDMXEndpointBuilder</code></a>) builds the URL, the headers and the parameters for the chosen API version.</li>
+<li>The <strong>rate limiter</strong> blocks until the quota of the provider allows the call.</li>
+<li>The response (CSV, SDMX-JSON or SDMX-ML) is <strong>transformed</strong> into a <code>pandas.DataFrame</code>.</li>
+<li>The structure of the <em>dataflow</em> (<a class="autorefs autorefs-internal" title="DataflowStructure" href="../api/core/DataflowStructure/#statflows.core.structures.DataflowStructure"><code>DataflowStructure</code></a>) is cached in a <a class="autorefs autorefs-internal" title="DataflowStructureRegistry" href="../api/core/DataflowStructureRegistry/#statflows.core.structures.DataflowStructureRegistry"><code>DataflowStructureRegistry</code></a>. This cache allows dimensions to be given by <strong>name or position</strong>.</li>
 </ol>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">OECDClient</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -2850,76 +2704,43 @@ goes through the same pipeline:</p>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="un-comtrade">UN Comtrade</h2>
-<p>Comtrade does not follow SDMX. <code>ComtradeClient.get_data</code> issues one tariffline
-request per period and, when a response hits the per-call record limit,
-recursively subdivides it over the flow-defining dimensions until every chunk
-fits. It returns a tuple <code>(DataFrame, request_metadata)</code>.</p>
+<p>Comtrade does not follow SDMX. <code>ComtradeClient.get_data</code> sends one tariffline request per period. When a response hits the per-call record limit, the client recursively subdivides it over the flow-defining dimensions until every chunk fits. It returns a tuple <code>(DataFrame, request_metadata)</code>.</p>
 <h2 id="incremental-downloads-of-a-new-provider">Incremental downloads of a new provider</h2>
-<p>A provider whose API offers a server-side "updated after" filter implements
-<code>fetch_updates</code> directly (as OECD does). Otherwise, mix
-<a class="autorefs autorefs-internal" title="FreshnessCheckMixin" href="../api/core/FreshnessCheckMixin/#statflows.core.client.FreshnessCheckMixin"><code>FreshnessCheckMixin</code></a> in first and
-implement two methods — the template, the per-run cache and its counters come
-with it:</p>
+<p>A provider whose API offers a server-side "updated after" filter implements <code>fetch_updates</code> directly, as the OECD client does. In the other cases, <a class="autorefs autorefs-internal" title="FreshnessCheckMixin" href="../api/core/FreshnessCheckMixin/#statflows.core.client.FreshnessCheckMixin"><code>FreshnessCheckMixin</code></a> is mixed in first and two methods are implemented: <code>_freshness_key</code>, which determines the key common to all the queries of a dataflow, and <code>_fetch_last_update</code>, which uses this key to determine the last update date of the dataflow. The mixin brings the template, the per-run cache and its counters.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows.core.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractSDMXClient</span><span class="p">,</span> <span class="n">FreshnessCheckMixin</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyClient</span><span class="p">(</span><span class="n">FreshnessCheckMixin</span><span class="p">,</span> <span class="n">AbstractSDMXClient</span><span class="p">):</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_freshness_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">):</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="c1"># Same answer for every query of a dataflow, whatever its filters</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="c1"># Same key for every query of a dataflow, whatever its filters</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="k">return</span> <span class="p">(</span><span class="n">query</span><span class="o">.</span><span class="n">dataflow</span><span class="p">,</span> <span class="n">query</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_fetch_last_update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">):</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="c1"># One provider call per key and per run; may raise</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="c1"># One provider call per key and per run (an exception is possible)</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_last_update_from_the_api</span><span class="p">(</span><span class="n">query</span><span class="o">.</span><span class="n">dataflow</span><span class="p">)</span>
 </span></code></pre></div>
-<p><code>_fetch_incremental(query, n_observations)</code> (full <code>execute_query</code> by default)
-and <code>_log_no_update</code> can be overridden as well. See
-<a href="../downloads/#last-update-check-and-per-run-cache">Incremental downloads</a> for
-the cache rules.</p>
+<p><code>_fetch_incremental(query, n_observations)</code> (a full <code>execute_query</code> by default) and <code>_log_no_update</code> can be overridden as well. The <a href="../downloads/#last-update-check-and-per-run-cache">Incremental downloads</a> page details the cache rules.</p>
 <h2 id="unsd-correspondences">UNSD correspondences</h2>
-<p><code>UNSDClient.get_correspondence(source, target, kind="conversion")</code> fetches one
-classification correspondence table (e.g. <code>"HS2022"</code> → <code>"HS2017"</code>) and
-normalises it on the canonical schema <code>source_classification</code>, <code>source_code</code>,
-<code>target_classification</code>, <code>target_code</code>, <code>relationship</code>.</p>
+<p><code>UNSDClient.get_correspondence(source, target, kind="conversion")</code> fetches one classification correspondence table (for example <code>"HS2022"</code> to <code>"HS2017"</code>). The client normalises it on the canonical schema <code>source_classification</code>, <code>source_code</code>, <code>target_classification</code>, <code>target_code</code>, <code>relationship</code>.</p>
 <h2 id="rate-limiting">Rate limiting</h2>
-<p>Every client applies the limits declared in <code>parameters/&lt;provider&gt;.json</code> through
-a <a class="autorefs autorefs-internal" title="RateLimiter" href="../api/core/RateLimiter/#statflows.core.rate_limiter.RateLimiter"><code>RateLimiter</code></a> (sliding window), or a
-<a class="autorefs autorefs-internal" title="CompositeRateLimiter" href="../api/core/CompositeRateLimiter/#statflows.core.rate_limiter.CompositeRateLimiter"><code>CompositeRateLimiter</code></a> when
-several limits apply at once. Waiting time and request counts are reported in
-the <a class="autorefs autorefs-internal" title="HttpStats
+<p>Every client applies the limits declared in <code>parameters/&lt;provider&gt;.json</code> through a <a class="autorefs autorefs-internal" title="RateLimiter" href="../api/core/RateLimiter/#statflows.core.rate_limiter.RateLimiter"><code>RateLimiter</code></a> (sliding window), or a <a class="autorefs autorefs-internal" title="CompositeRateLimiter" href="../api/core/CompositeRateLimiter/#statflows.core.rate_limiter.CompositeRateLimiter"><code>CompositeRateLimiter</code></a> when several limits apply at once. Waiting times and request counts appear in the <a class="autorefs autorefs-internal" title="HttpStats
 
 
   
       dataclass
-  " href="../api/core/HttpStats/#statflows.core.reports.HttpStats"><code>HttpStats</code></a> and
-<a class="autorefs autorefs-internal" title="RateLimitStats
+  " href="../api/core/HttpStats/#statflows.core.reports.HttpStats"><code>HttpStats</code></a> and <a class="autorefs autorefs-internal" title="RateLimitStats
 
 
   
       dataclass
   " href="../api/core/RateLimitStats/#statflows.core.reports.RateLimitStats"><code>RateLimitStats</code></a> of each report.</p>
 <h2 id="factories">Factories</h2>
-<p><a class="autorefs autorefs-internal" title="ClientFactory" href="../api/core/ClientFactory/#statflows.core.factory.ClientFactory"><code>ClientFactory</code></a>,
-<a class="autorefs autorefs-internal" title="build_client" href="../api/core/build_client/#statflows.core.factory.build_client"><code>build_client</code></a>,
-<a class="autorefs autorefs-internal" title="build_queries" href="../api/core/build_queries/#statflows.core.factory.build_queries"><code>build_queries</code></a>,
-<a class="autorefs autorefs-internal" title="filter_codes" href="../api/core/filter_codes/#statflows.core.factory.filter_codes"><code>filter_codes</code></a> and
-<a class="autorefs autorefs-internal" title="codelist_frame" href="../api/core/codelist_frame/#statflows.core.factory.codelist_frame"><code>codelist_frame</code></a> turn declarative
-specifications (plain dictionaries) into clients and query objects, so that
-download jobs can be described in configuration files.</p>
-<p><code>ClientFactory</code> is a small picklable recipe — a target and its options — that
-builds a <strong>new</strong> client each time it is called. It is the object to hand over
-when the client is created elsewhere: in another process, in a pipeline node,
-or from a YAML/JSON configuration.</p>
+<p><a class="autorefs autorefs-internal" title="ClientFactory" href="../api/core/ClientFactory/#statflows.core.factory.ClientFactory"><code>ClientFactory</code></a>, <a class="autorefs autorefs-internal" title="build_client" href="../api/core/build_client/#statflows.core.factory.build_client"><code>build_client</code></a>, <a class="autorefs autorefs-internal" title="build_queries" href="../api/core/build_queries/#statflows.core.factory.build_queries"><code>build_queries</code></a>, <a class="autorefs autorefs-internal" title="filter_codes" href="../api/core/filter_codes/#statflows.core.factory.filter_codes"><code>filter_codes</code></a> and <a class="autorefs autorefs-internal" title="codelist_frame" href="../api/core/codelist_frame/#statflows.core.factory.codelist_frame"><code>codelist_frame</code></a> turn declarative specifications (plain dictionaries) into clients and query objects. Download jobs can thus be described in configuration files.</p>
+<p><code>ClientFactory</code> is a small picklable recipe, made of a target and its options, that builds a <strong>new</strong> client each time it is called. It is the object to hand over when the client is created elsewhere, for example in another process, in a pipeline node or from a YAML or JSON configuration.</p>
 <ul>
-<li>The target is a provider alias (<code>"eurostat"</code>, <code>"oecd"</code>, <code>"comtrade"</code>,
-  <code>"unsd"</code>) or the dotted path of any callable (<code>"package.module.Name"</code> or
-  <code>"package.module:Name"</code>, e.g. a test double).</li>
-<li>Everything is checked when the factory is created, not at the first call:
-  the target is imported, an unknown or missing option raises <code>TypeError</code>, and
-  a string is coerced into the enum a parameter expects (<code>"v3"</code> or <code>"V3"</code> →
-  <code>SDMXVersion.V3</code>).</li>
-<li><code>credentials</code> (API keys…) are passed to the client but never shown: the
-  <code>repr</code> only displays their count.</li>
+<li>The target is a provider alias (<code>"eurostat"</code>, <code>"oecd"</code>, <code>"comtrade"</code>, <code>"unsd"</code>) or the dotted path of any callable (<code>"package.module.Name"</code> or <code>"package.module:Name"</code>, for example a test double).</li>
+<li>Everything is checked when the factory is created, not at the first call. The target is imported, an unknown or missing option raises <code>TypeError</code>, and a string is coerced into the enum a parameter expects (<code>"v3"</code> or <code>"V3"</code> gives <code>SDMXVersion.V3</code>).</li>
+<li>The <code>credentials</code> (API keys...) are passed to the client but never shown. The <code>repr</code> only displays their count.</li>
 </ul>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># conf/eurostat.yml</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">client</span><span class="p">:</span>
@@ -2948,11 +2769,7 @@ or from a YAML/JSON configuration.</p>
 </span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        <span class="n">last_download_path</span><span class="o">=</span><span class="s2">"registries/eurostat_last_download.json"</span><span class="p">,</span>
 </span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="p">)</span>
 </span></code></pre></div>
-<p>For Comtrade, pass the subscription key as a credential, e.g.
-<code>ClientFactory("comtrade", credentials={"subscription_key": key})</code>. When the
-client is needed right away, <code>build_client(provider, **options)</code> is the
-one-shot equivalent for the provider aliases: <code>build_client("comtrade")</code> is
-typed as <code>ComtradeClient</code>.</p>
+<p>For Comtrade, the subscription key is passed as a credential, for example <code>ClientFactory("comtrade", credentials={"subscription_key": key})</code>. When the client is needed right away, <code>build_client(provider, **options)</code> is the one-shot equivalent for the provider aliases. <code>build_client("comtrade")</code> is thus typed as <code>ComtradeClient</code>.</p>
 
 
 

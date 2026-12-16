@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../fr/performance/" hreflang="fr">
+        
       
       
       <link rel="icon" href="../assets/logo.svg">
@@ -151,6 +155,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../fr/performance/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -450,6 +480,50 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#registry-invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registry invariant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#replay-with-no-new-data" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -494,10 +568,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#recommended-configuration-for-100-000-and-more-queries" class="md-nav__link">
+  <a href="#recommended-configuration-for-100000-queries-and-more" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Recommended configuration for 100 000 and more queries
+        Recommended configuration for 100,000 queries and more
       
     </span>
   </a>
@@ -2504,174 +2578,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/write_dataframe/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/write_dataframe_with_report/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    write_dataframe_with_report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/fact_table_exists/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fact_table_exists
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/changes_since/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    changes_since
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/current_snapshot/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    current_snapshot
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/storage/TableChanges/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    TableChanges
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -2736,6 +2642,50 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#registry-invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registry invariant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#replay-with-no-new-data" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2780,10 +2730,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#recommended-configuration-for-100-000-and-more-queries" class="md-nav__link">
+  <a href="#recommended-configuration-for-100000-queries-and-more" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Recommended configuration for 100 000 and more queries
+        Recommended configuration for 100,000 queries and more
       
     </span>
   </a>
@@ -2831,14 +2781,8 @@
 
 <h1 id="performance-and-volume">Performance and volume</h1>
 <h3 id="cost-of-the-default-mode">Cost of the default mode</h3>
-<p>By default, <code>download_updates</code> / <code>SDMXDownloader</code> reproduce the historical
-behaviour: <strong>every</strong> non-empty query gets its own DuckLake transaction (upsert,
-audit, etc ...) and <strong>the whole registry</strong> is rewritten after each
-query. This is safe but expensive on a full catch-up (10⁴ to 10⁵ queries): the
-registry weighs several tens of MB and rewriting it repeatedly has a quadratic
-cost, and each query creates snapshots and Parquet files.</p>
-<p>Measured on the test bench (<code>tests/integration/core/test_download_buffering.py</code>:
-2,000 queries of which 100 non-empty, 2 <em>dataflows</em>, registry on simulated S3):</p>
+<p>By default, <code>download_updates</code> and <code>SDMXDownloader</code> follow a strictly incremental logic in which each query is downloaded and saved to the database one after the other. <strong>Every</strong> non-empty query thus gets its own DuckLake transaction (upsert, audit, etc.) and <strong>the whole registry</strong> is rewritten after each query. This mode is safe but expensive on a full catch-up (which can involve 10,000 to 100,000 queries, for example). The registry weighs several tens of MB, and rewriting it repeatedly has a quadratic cost. In addition, each query creates snapshots and Parquet files.</p>
+<p>The test bench (<code>tests/integration/core/test_download_buffering.py</code>) measured these costs with 2,000 queries of which 100 non-empty, 2 <em>dataflows</em> and a registry on simulated S3.</p>
 <table>
 <thead>
 <tr>
@@ -2863,9 +2807,9 @@ cost, and each query creates snapshots and Parquet files.</p>
 </tr>
 </tbody>
 </table>
-<p>(A <code>dt-ducklake-manager</code> upsert creates two snapshots: the write of the fact
-table and the <code>dataset_metadata.updated_at</code> timestamp.)</p>
+<p>A <code>dt-ducklake-manager</code> upsert creates two snapshots. The first one is the write of the fact table and the second one is the <code>dataset_metadata.updated_at</code> timestamp.</p>
 <h3 id="parameters">Parameters</h3>
+<p>The download function can thus be parameterised to control more finely the writes to the database.</p>
 <table>
 <thead>
 <tr>
@@ -2888,86 +2832,57 @@ table and the <code>dataset_metadata.updated_at</code> timestamp.)</p>
 <tr>
 <td><code>registry_shard_key</code></td>
 <td><code>None</code></td>
-<td><code>query → str</code>: sharded registry, only the modified shards are rewritten.</td>
+<td><code>query → str</code> function that shards the registry. Only the modified shards are rewritten.</td>
 </tr>
 <tr>
 <td><code>write_batch_rows</code></td>
 <td><code>None</code></td>
-<td>Writes a schema's batch as soon as it reaches this number of rows.</td>
+<td>Writes the batch of a schema as soon as it reaches this number of rows.</td>
 </tr>
 <tr>
 <td><code>write_batch_queries</code></td>
 <td><code>None</code></td>
-<td>Writes a schema's batch as soon as it reaches this number of non-empty queries.</td>
+<td>Writes the batch of a schema as soon as it reaches this number of non-empty queries.</td>
 </tr>
 <tr>
 <td><code>update_options</code></td>
 <td><code>None</code></td>
-<td>Options passed to <code>DatabaseUpdater.update_database</code> (e.g. <code>allow_new_columns</code>).</td>
+<td>Passes options to <code>DatabaseUpdater.update_database</code> (for example <code>allow_new_columns</code>).</td>
 </tr>
 <tr>
 <td><code>build_options</code></td>
 <td><code>None</code></td>
-<td>Options passed to <code>DuckLakeTablesBuilder.build_schema</code> (e.g. <code>partition_by</code>).</td>
+<td>Passes options to <code>DuckLakeTablesBuilder.build_schema</code> (for example <code>partition_by</code>).</td>
 </tr>
 <tr>
 <td><code>ducklake_options</code></td>
 <td><code>None</code></td>
-<td>DuckLake options applied for the duration of the connection (including <code>data_inlining_row_limit</code>).</td>
+<td>Applies DuckLake options for the duration of the connection (including <code>data_inlining_row_limit</code>).</td>
 </tr>
 <tr>
 <td><code>run_id</code></td>
 <td><code>None</code></td>
-<td>Run identifier recorded on every snapshot written.</td>
+<td>Records a run identifier on every snapshot written.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Invariant.</strong> A registry entry <strong>never</strong> advances before the data of its query
-has been successfully written. Batches are built <strong>per schema</strong> (one per
-<em>dataflow</em>), concatenated then deduplicated by primary key (last one wins); the
-entries of their queries are only validated after the batch has been written. If
-a batch write fails, none of its entries advance, the error is counted for each
-of its queries in the <code>DownloadReport</code> (they will be downloaded again on the
-next run) and the run continues. An empty query validates its entry
-immediately.</p>
-<p><strong>Stops.</strong> Pending batches and the registry are persisted at the end of the run,
-when <code>max_runtime</code> expires, on exception and on <code>SIGTERM</code> (shutdown of a
-Kubernetes pod): during <code>run()</code>, a signal handler is installed (in the main
-thread only; elsewhere, a warning is logged) and then restored. A <code>SIGTERM</code>
-interrupts the fetch in progress — never a DuckLake write nor a registry
-persistence — and <code>run()</code> returns its report with <code>stopped_early=True</code>. The pod
-grace period (<code>terminationGracePeriodSeconds</code>) must cover the write of one
-batch.</p>
-<p><strong>Diagnostics.</strong> <code>DownloadReport</code> exposes <code>n_registry_flushes</code>,
-<code>n_write_batches</code> and <code>rows_pending_at_stop</code> (always expected to be <code>0</code>), also
-included in <code>to_metrics()</code>. With buffering, the <code>QueryReport</code> of a non-empty
-query is published (and <code>on_query_complete</code> called) when its batch is written
-or has failed.</p>
-<p><strong>Memory.</strong> The DataFrames of a batch stay in memory until it is written: the
-footprint is bounded by <code>write_batch_rows</code> × the number of active <em>dataflows</em>.</p>
+<h3 id="registry-invariant">Registry invariant</h3>
+<p>A registry entry <strong>never</strong> advances before the data of its query has been successfully written. In a batch download, where several downloads are performed in succession before their results are written to the database, batches are built <strong>per schema</strong> (one per <em>dataflow</em>), then concatenated and deduplicated by primary key (the last value wins). The entries of their queries are only validated after the batch has been written.</p>
+<p>If a batch write fails, none of its entries advance. The error is counted for each of its queries in the <code>DownloadReport</code>, these queries are downloaded again on the next run, and the run continues. An empty query validates its entry immediately.</p>
+<h3 id="stops">Stops</h3>
+<p>Pending batches and the registry are persisted at the end of the run, when <code>max_runtime</code> expires, on exception and on <code>SIGTERM</code> (shutdown of a Kubernetes pod). During <code>run()</code>, a signal handler is installed and then restored. This installation only happens in the main thread, and a warning is logged elsewhere.</p>
+<p>A <code>SIGTERM</code> interrupts the fetch in progress, but never a DuckLake write nor a registry persistence. <code>run()</code> then returns its report with <code>stopped_early=True</code>. The pod grace period (<code>terminationGracePeriodSeconds</code>) must cover the write of one batch.</p>
+<h3 id="diagnostics">Diagnostics</h3>
+<p><code>DownloadReport</code> exposes <code>n_registry_flushes</code>, <code>n_write_batches</code> and <code>rows_pending_at_stop</code> (which must always be <code>0</code>). These values are also included in <code>to_metrics()</code>. With buffering, the <code>QueryReport</code> of a non-empty query is published (and <code>on_query_complete</code> called) when its batch is written or has failed.</p>
+<h3 id="memory">Memory</h3>
+<p>The DataFrames downloaded within a batch stay in memory until it is written. The footprint is therefore bounded by <code>write_batch_rows</code> multiplied by the number of active <em>dataflows</em>.</p>
 <h3 id="replay-with-no-new-data">Replay with no new data</h3>
-<p>On a replay where nothing changed, each query only asks the provider whether its
-data was updated. That answer is cached per run (one call per Eurostat dataflow
-and version, one per Comtrade period), and Eurostat reads it from the dataflow
-artefact (a few kilobytes) rather than from the data constraint (about 1 MB for
-the Comext dataflow <code>DS-045409</code>, whose parsing alone took ~20 ms per query).
-Measured on 2,000 offline queries (registry sharded on 27 fragments, persisted
-every 500 queries), the orchestrator itself then costs ~0.7 ms per query.
-Whatever remains in a long replay is spent outside <code>statflows</code>:
-<code>DownloadReport.callback_seconds</code> measures the time spent in the
-<code>on_query_complete</code> callback (e.g. one synchronous call to an experiment
-tracker per query).</p>
+<p>On a replay where nothing changed, each query only asks the provider whether its data was updated. This answer is cached per run (one call per Eurostat dataflow and version, one per Comtrade period). Eurostat reads it from the dataflow artefact (a few kilobytes) rather than from the data constraint.</p>
+<p>On 2,000 offline queries (registry sharded into 27 fragments, persisted every 500 queries), the orchestrator itself then costs about 0.7 ms per query. Whatever remains in a long replay is thus tied to logic outside <code>statflows</code>. <code>DownloadReport.callback_seconds</code> measures to that end the time spent in the <code>on_query_complete</code> callback (for example one synchronous call to an experiment tracker per query).</p>
 <h3 id="sharded-registry">Sharded registry</h3>
-<p>With <code>registry_shard_key</code>, the registry <code>registries/x_last_download.json</code>
-becomes a directory <code>registries/x_last_download/&lt;shard&gt;.json</code>. An existing
-single-file registry is migrated on the first persistence (entries of queries
-absent from the run go to <code>_default.json</code>); the historical file is left in
-place: on read, both formats are merged and the most recent date wins. A write
-only costs the shards touched since the previous persistence: choose a key
-<strong>correlated with the processing order</strong> (for example the reporter, if the
-query list iterates over it in the outer loop), otherwise every persistence
-touches all the shards.</p>
-<p>Downstream steps read the registry without depending on its format:</p>
+<p>With <code>registry_shard_key</code>, the registry <code>registries/x_last_download.json</code> becomes a directory <code>registries/x_last_download/&lt;shard&gt;.json</code>. An existing single-file registry is migrated on the first persistence (entries of queries absent from the run go to <code>_default.json</code>). The historical file stays in place. On read, both formats are merged and the most recent date wins.</p>
+<p>A write only costs the shards touched since the previous persistence. It is therefore best to choose a key <strong>correlated with the processing order</strong>, for example a dimension over which the download loop iterates, otherwise every persistence would touch all the shards.</p>
+<p>Downstream steps read the registry without depending on its format.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">iter_registry_entries</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">iter_registry_entries</span><span class="p">(</span>
@@ -2978,39 +2893,21 @@ touches all the shards.</p>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="p">)</span>  <span class="c1"># frozen RegistryEntry</span>
 </span></code></pre></div>
 <h3 id="conditioning-downstream-steps">Conditioning downstream steps</h3>
-<p><code>last_download</code> moves at every successful download, even when nothing changed:
-it drives the prioritisation. To decide whether downstream steps must run, use
-<code>entry.last_modified</code> (and <code>entry.last_modified_snapshot</code>), which only move when
-the download actually inserted or updated rows in DuckLake. To know what to
-recompute, read DuckLake's change feed from a watermark kept by the downstream
-step:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows.storage.ducklake.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">changes_since</span>
+<p><code>last_download</code> moves at every successful download, even when nothing changed, and it therefore drives the prioritisation of the queries to download. To decide whether downstream steps must run, they check <code>entry.last_modified</code> (and <code>entry.last_modified_snapshot</code>). These fields only move when the download actually inserted or updated rows in DuckLake. To know what to recompute, they read DuckLake's change feed from a watermark that they keep.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dt_ducklake_manager.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">changes_since</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">changes</span> <span class="o">=</span> <span class="n">changes_since</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">"db"</span><span class="p">,</span> <span class="s2">"namq_10_gdp"</span><span class="p">,</span> <span class="n">since_snapshot</span><span class="o">=</span><span class="n">watermark</span><span class="p">)</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">if</span> <span class="n">changes</span><span class="o">.</span><span class="n">modified</span><span class="p">:</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">recompute</span><span class="p">(</span><span class="n">start_period</span><span class="o">=</span><span class="n">changes</span><span class="o">.</span><span class="n">min_time_period</span><span class="p">)</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">watermark</span> <span class="o">=</span> <span class="n">changes</span><span class="o">.</span><span class="n">current_snapshot</span>  <span class="c1"># persisted once the step succeeded</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">changes</span> <span class="o">=</span> <span class="n">changes_since</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">conn</span><span class="p">,</span> <span class="s2">"db"</span><span class="p">,</span> <span class="s2">"namq_10_gdp"</span><span class="p">,</span> <span class="n">since_snapshot</span><span class="o">=</span><span class="n">watermark</span><span class="p">,</span> <span class="n">time_column</span><span class="o">=</span><span class="s2">"TIME_PERIOD"</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">if</span> <span class="n">changes</span><span class="o">.</span><span class="n">modified</span><span class="p">:</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">recompute</span><span class="p">(</span><span class="n">start_period</span><span class="o">=</span><span class="n">changes</span><span class="o">.</span><span class="n">min_time_period</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">watermark</span> <span class="o">=</span> <span class="n">changes</span><span class="o">.</span><span class="n">current_snapshot</span>  <span class="c1"># persisted once the step succeeded</span>
 </span></code></pre></div>
 <h3 id="compaction-and-inlining">Compaction and inlining</h3>
-<p><code>write_dataframe</code> does not force <code>compact_after_update</code>: the post-write
-compaction follows the default of <code>update_database</code> in <code>dt-ducklake-manager</code>.
-Compacting after every batch can be expensive and is better placed at the end of
-the run or in a scheduled maintenance:
-<code>update_options={"compact_after_update": False}</code> disables it. When active, it
-runs after the commit of each upsert (hence once per batch) and corresponds to
-the light compaction of <code>dt-ducklake-manager</code> on <code>&lt;schema&gt;.fact_table</code>:
-<code>ducklake_merge_adjacent_files</code> then <code>ducklake_rewrite_data_files</code>. It does not
-expire any snapshot, does not delete any file and does not flush inlined data;
-its failures are logged without interrupting the write.</p>
-<p><code>DuckLakeConnector</code> accepts the <code>DATA_INLINING_ROW_LIMIT</code> ATTACH option
-(<code>data_inlining_row_limit</code> argument):
-<code>ducklake_options={"data_inlining_row_limit": N}</code> sets it for the duration of the
-run's connection, without permanently modifying the connector (the other keys
-are merged into its <code>set_option</code> options). Writes of fewer than <code>N</code> rows are then
-kept in the catalog rather than in Parquet files; they stay there until an
-explicit flush (<code>ducklake_flush_inlined_data</code>), which the post-write compaction
-does not perform.</p>
-<h3 id="recommended-configuration-for-100-000-and-more-queries">Recommended configuration for 100 000 and more queries</h3>
+<p><code>write_dataframe</code> does not force <code>compact_after_update</code>. The post-write compaction follows the default of <code>update_database</code> in <code>dt-ducklake-manager</code>. Compacting after every batch can be expensive, and it is better to place the compaction at the end of the run or in a scheduled maintenance. <code>update_options={"compact_after_update": False}</code> disables it.</p>
+<p>When active, the compaction runs after the commit of each upsert, hence once per batch. It corresponds to the light compaction of <code>dt-ducklake-manager</code> on <code>&lt;schema&gt;.fact_table</code>, that is <code>ducklake_merge_adjacent_files</code> then <code>ducklake_rewrite_data_files</code>. It does not expire any snapshot, does not delete any file and does not flush inlined data. Its failures are logged without interrupting the write.</p>
+<p><code>DuckLakeConnector</code> accepts the <code>DATA_INLINING_ROW_LIMIT</code> ATTACH option (<code>data_inlining_row_limit</code> argument). <code>ducklake_options={"data_inlining_row_limit": N}</code> sets it for the duration of the connection of the run, without permanently modifying the connector (the other keys are merged into its <code>set_option</code> options). Writes of fewer than <code>N</code> rows then stay in the catalog rather than in Parquet files. They stay there until an explicit flush (<code>ducklake_flush_inlined_data</code>), which the post-write compaction does not perform.</p>
+<h3 id="recommended-configuration-for-100000-queries-and-more">Recommended configuration for 100,000 queries and more</h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">download_updates</span><span class="p">(</span>
@@ -3021,35 +2918,28 @@ does not perform.</p>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">last_download_path</span><span class="o">=</span><span class="s2">"registries/comext_last_download.json"</span><span class="p">,</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">bucket</span><span class="o">=</span><span class="s2">"my-bucket"</span><span class="p">,</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">max_runtime</span><span class="o">=</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">23</span><span class="p">),</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="c1"># Registry: at most one write per 1,000 entries or per 5 minutes,</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="c1"># Registry with at most one write per 1,000 entries or per 5 minutes,</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="c1"># sharded by dataflow and reporter</span>
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">registry_flush_every</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">registry_flush_seconds</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">registry_shard_key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">q</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">q</span><span class="o">.</span><span class="n">dataflow</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">q</span><span class="o">.</span><span class="n">dimensions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'reporter'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="c1"># DuckLake: one transaction per batch of 500 queries or 500,000 rows</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="c1"># DuckLake with one transaction per batch of 500 queries or 500,000 rows</span>
 </span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">write_batch_queries</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
 </span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">write_batch_rows</span><span class="o">=</span><span class="mi">500_000</span><span class="p">,</span>
 </span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">run_id</span><span class="o">=</span><span class="s2">"comext-2026-10-01"</span><span class="p">,</span>
 </span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="p">)</span>
 </span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="k">assert</span> <span class="n">report</span><span class="o">.</span><span class="n">rows_pending_at_stop</span> <span class="o">==</span> <span class="mi">0</span>
 </span></code></pre></div>
-<p>On 10⁵ queries, the registry goes from 10⁵ full rewrites to about a hundred
-persistences limited to the touched shards, and the catalog goes from one
-transaction per non-empty query to one per slice of 500 (plus one partial batch
-per <em>dataflow</em> at the end of the run).</p>
+<p>On 100,000 queries, the registry goes from 100,000 full rewrites to about a hundred persistences limited to the touched shards. The catalog then goes from one transaction per non-empty query to one per slice of 500 (plus one partial batch per <em>dataflow</em> at the end of the run).</p>
 <h3 id="codelists-with-labels">Codelists with labels</h3>
-<p><code>statflows.core.factory.codelist_frame(client, dimension, structure=None)</code>
-returns a DataFrame with <code>code</code>, <code>label</code> (and <code>parent</code> for hierarchical
-classifications) for <code>EurostatClient</code> and <code>ComtradeClient</code>. Codelists are cached
-per client: those already downloaded to build the queries cost no second network
-call.</p>
+<p><code>statflows.core.factory.codelist_frame(client, dimension, structure=None)</code> returns a DataFrame with <code>code</code>, <code>label</code> (and <code>parent</code> for hierarchical classifications) for <code>EurostatClient</code> and <code>ComtradeClient</code>. Codelists are cached per client. Those already downloaded to build the queries therefore cost no second network call.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows.core.factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">codelist_frame</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">structure</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_dataflow_structure</span><span class="p">(</span><span class="s2">"DS-045409"</span><span class="p">)</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">products</span> <span class="o">=</span> <span class="n">codelist_frame</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="s2">"product"</span><span class="p">,</span> <span class="n">structure</span><span class="p">)</span>  <span class="c1"># Eurostat Comext</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">countries</span> <span class="o">=</span> <span class="n">codelist_frame</span><span class="p">(</span>
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">comtrade_client</span><span class="p">,</span> <span class="s2">"reporter"</span><span class="p">,</span> <span class="n">keep_metadata</span><span class="o">=</span><span class="kc">True</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>  <span class="c1"># ISO, isGroup…</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>  <span class="c1"># ISO, isGroup...</span>
 </span></code></pre></div>
 
 

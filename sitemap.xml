@@ -1,267 +1,843 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-         <loc>https://qbolliet.github.io/statflows/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/development/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/development/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/development/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/development/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/downloads/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/downloads/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/downloads/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/downloads/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/getting-started/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/getting-started/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/getting-started/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/performance/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/performance/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/performance/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/performance/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/providers/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/providers/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/providers/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/providers/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/storage/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/storage/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/storage/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/storage/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/APIClient/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/APIClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/APIClient/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/APIClient/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/AbstractSDMXClient/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/AbstractSDMXClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/AbstractSDMXClient/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/AbstractSDMXClient/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/ClientFactory/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/ClientFactory/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/ClientFactory/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/ClientFactory/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/CompositeRateLimiter/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/CompositeRateLimiter/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/CompositeRateLimiter/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/CompositeRateLimiter/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/DataflowStructure/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/DataflowStructure/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DataflowStructure/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DataflowStructure/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/DataflowStructureRegistry/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/DataflowStructureRegistry/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DataflowStructureRegistry/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DataflowStructureRegistry/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/DimensionAtObservation/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/DimensionAtObservation/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DimensionAtObservation/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DimensionAtObservation/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/DimensionInfo/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/DimensionInfo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DimensionInfo/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DimensionInfo/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/DownloadReport/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/DownloadReport/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DownloadReport/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DownloadReport/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/DuplicateHandling/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/DuplicateHandling/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DuplicateHandling/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DuplicateHandling/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/FetchReport/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/FetchReport/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/FetchReport/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/FetchReport/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/FreshnessCheckMixin/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/FreshnessCheckMixin/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/FreshnessCheckMixin/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/FreshnessCheckMixin/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/FreshnessStats/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/FreshnessStats/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/FreshnessStats/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/FreshnessStats/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/HttpStats/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/HttpStats/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/HttpStats/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/HttpStats/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/QueryReport/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/QueryReport/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/QueryReport/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/QueryReport/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/RateLimitStats/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/RateLimitStats/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/RateLimitStats/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/RateLimitStats/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/RateLimiter/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/RateLimiter/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/RateLimiter/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/RateLimiter/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/RegistryEntry/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/RegistryEntry/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/RegistryEntry/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/RegistryEntry/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/SDMXDownloader/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/SDMXDownloader/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXDownloader/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXDownloader/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/SDMXEndpointBuilder/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/SDMXEndpointBuilder/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXEndpointBuilder/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXEndpointBuilder/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/SDMXQueryRequest/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/SDMXQueryRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXQueryRequest/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXQueryRequest/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/SDMXResponseFormat/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/SDMXResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXResponseFormat/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/SDMXVersion/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/SDMXVersion/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXVersion/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXVersion/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/StructureResourceType/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/StructureResourceType/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/StructureResourceType/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/StructureResourceType/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/build_client/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/build_client/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/build_client/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/build_client/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/build_queries/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/build_queries/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/build_queries/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/build_queries/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/build_rate_limiter/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/build_rate_limiter/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/build_rate_limiter/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/build_rate_limiter/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/codelist_frame/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/codelist_frame/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/codelist_frame/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/codelist_frame/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/download_updates/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/download_updates/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/download_updates/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/download_updates/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/filter_codes/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/filter_codes/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/filter_codes/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/filter_codes/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/core/iter_registry_entries/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/core/iter_registry_entries/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/iter_registry_entries/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/iter_registry_entries/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeClient/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeClient/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeClient/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeQueryRequest/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeQueryRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeQueryRequest/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeQueryRequest/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeResponseFormat/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeResponseFormat/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatClient/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatClient/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatClient/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatEndpointBuilderV21/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatEndpointBuilderV21/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatEndpointBuilderV21/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatEndpointBuilderV21/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatEndpointBuilderV30/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatEndpointBuilderV30/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatEndpointBuilderV30/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatEndpointBuilderV30/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequest/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequest/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequest/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequestV21/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequestV21/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequestV21/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequestV21/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequestV30/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequestV30/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequestV30/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequestV30/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatResponseFormat/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatResponseFormat/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDClient/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDClient/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDClient/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilder/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilder/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilder/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilder/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilderV1/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilderV1/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilderV1/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilderV1/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilderV2/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilderV2/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilderV2/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilderV2/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDQueryRequest/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDQueryRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDQueryRequest/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDQueryRequest/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDResponseFormat/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/oecd/OECDResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDResponseFormat/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/unsd/UNSDClient/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/unsd/UNSDClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/unsd/UNSDClient/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDClient/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/unsd/UNSDCorrespondenceRequest/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/unsd/UNSDCorrespondenceRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/unsd/UNSDCorrespondenceRequest/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDCorrespondenceRequest/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/sources/unsd/UNSDResponseFormat/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/sources/unsd/UNSDResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/unsd/UNSDResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDResponseFormat/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/Loader/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/storage/Loader/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/storage/Loader/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/storage/Loader/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/S3Connection/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/storage/S3Connection/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/storage/S3Connection/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/storage/S3Connection/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/Saver/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/api/storage/Saver/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/storage/Saver/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/storage/Saver/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/TableChanges/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/fr/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/changes_since/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/fr/development/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/development/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/development/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/current_snapshot/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/fr/downloads/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/downloads/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/downloads/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/fact_table_exists/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/fr/getting-started/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/getting-started/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/write_dataframe/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/fr/performance/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/performance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/performance/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/statflows/api/storage/write_dataframe_with_report/</loc>
-         <lastmod>2026-10-29</lastmod>
+        <loc>https://qbolliet.github.io/statflows/fr/providers/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/providers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/providers/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/storage/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/storage/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/storage/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/APIClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/APIClient/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/APIClient/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/AbstractSDMXClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/AbstractSDMXClient/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/AbstractSDMXClient/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/ClientFactory/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/ClientFactory/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/ClientFactory/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/CompositeRateLimiter/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/CompositeRateLimiter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/CompositeRateLimiter/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/DataflowStructure/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DataflowStructure/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DataflowStructure/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/DataflowStructureRegistry/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DataflowStructureRegistry/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DataflowStructureRegistry/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/DimensionAtObservation/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DimensionAtObservation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DimensionAtObservation/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/DimensionInfo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DimensionInfo/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DimensionInfo/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/DownloadReport/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DownloadReport/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DownloadReport/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/DuplicateHandling/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/DuplicateHandling/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/DuplicateHandling/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/FetchReport/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/FetchReport/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/FetchReport/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/FreshnessCheckMixin/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/FreshnessCheckMixin/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/FreshnessCheckMixin/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/FreshnessStats/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/FreshnessStats/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/FreshnessStats/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/HttpStats/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/HttpStats/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/HttpStats/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/QueryReport/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/QueryReport/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/QueryReport/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/RateLimitStats/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/RateLimitStats/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/RateLimitStats/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/RateLimiter/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/RateLimiter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/RateLimiter/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/RegistryEntry/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/RegistryEntry/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/RegistryEntry/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/SDMXDownloader/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXDownloader/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXDownloader/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/SDMXEndpointBuilder/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXEndpointBuilder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXEndpointBuilder/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/SDMXQueryRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXQueryRequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXQueryRequest/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/SDMXResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXResponseFormat/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/SDMXVersion/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/SDMXVersion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/SDMXVersion/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/StructureResourceType/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/StructureResourceType/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/StructureResourceType/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/build_client/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/build_client/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/build_client/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/build_queries/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/build_queries/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/build_queries/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/build_rate_limiter/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/build_rate_limiter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/build_rate_limiter/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/codelist_frame/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/codelist_frame/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/codelist_frame/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/download_updates/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/download_updates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/download_updates/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/filter_codes/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/filter_codes/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/filter_codes/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/core/iter_registry_entries/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/core/iter_registry_entries/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/core/iter_registry_entries/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeClient/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeClient/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeQueryRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeQueryRequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeQueryRequest/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/comtrade/ComtradeResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/comtrade/ComtradeResponseFormat/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatClient/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatClient/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatEndpointBuilderV21/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatEndpointBuilderV21/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatEndpointBuilderV21/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatEndpointBuilderV30/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatEndpointBuilderV30/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatEndpointBuilderV30/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequest/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequestV21/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequestV21/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequestV21/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequestV30/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatQueryRequestV30/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatQueryRequestV30/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/eurostat/EurostatResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/eurostat/EurostatResponseFormat/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDClient/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDClient/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilder/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilder/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilderV1/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilderV1/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilderV1/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilderV2/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDEndpointBuilderV2/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDEndpointBuilderV2/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDQueryRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDQueryRequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDQueryRequest/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/oecd/OECDResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/oecd/OECDResponseFormat/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDClient/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDClient/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/unsd/UNSDClient/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDCorrespondenceRequest/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDCorrespondenceRequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/unsd/UNSDCorrespondenceRequest/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDResponseFormat/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/sources/unsd/UNSDResponseFormat/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/sources/unsd/UNSDResponseFormat/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/storage/Loader/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/storage/Loader/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/storage/Loader/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/storage/S3Connection/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/storage/S3Connection/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/storage/S3Connection/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/statflows/fr/api/storage/Saver/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/statflows/fr/api/storage/Saver/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/statflows/api/storage/Saver/"/>
     </url>
 </urlset>
