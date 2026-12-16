@@ -4,9 +4,11 @@ site_url: https://qbolliet.github.io/statflows/
 repo_url: https://github.com/qbolliet/statflows
 site_dir: site
 docs_dir: docs
-# Les notes internes de publication ne font pas partie du site.
+# Les notes internes de publication et les sources draw.io des schémas (versionnées
+# à côté des PNG exportés) ne font pas partie du site.
 exclude_docs: |
   PYPI_CHECKLIST.md
+  assets/drawio/
 theme:
   name: material
   pygments_style: lovelace
@@ -36,17 +38,42 @@ markdown_extensions:
     pygments_lang_class: true
 - pymdownx.inlinehilite
 - pymdownx.snippets
-- pymdownx.superfences:
-    custom_fences:
-    - name: mermaid
-      class: mermaid
-      format: !!python/name:pymdownx.superfences.fence_code_format
+- pymdownx.superfences
 - markdown.extensions.sane_lists
 - pymdownx.arithmatex:
     generic: true
 plugins:
 - search
-- autorefs
+# Documentation bilingue : les pages décrivant le package existent en anglais
+# (`page.md`, langue par défaut) et en français (`page.fr.md`). Les pages de
+# l'API n'ont pas de version `.fr.md` : le repli sur la langue par défaut les
+# publie en anglais dans les deux versions du site.
+- i18n:
+    docs_structure: suffix
+    fallback_to_default: true
+    reconfigure_material: true
+    reconfigure_search: true
+    languages:
+    - locale: en
+      name: English
+      default: true
+      build: true
+    - locale: fr
+      name: Français
+      build: true
+      nav_translations:
+        Package description: Présentation du package
+        Getting started: Démarrage
+        Data providers: Fournisseurs de données
+        Incremental downloads: Téléchargements incrémentaux
+        Performance and volume: Performance et volume
+        Storage: Stockage
+        Development: Développement
+        API Documentation: Documentation de l'API (en anglais)
+# Chaque objet de l'API est publié deux fois (`/` et `/fr/`) : la résolution
+# vers l'URL la plus proche garde les liens d'une page dans sa propre langue.
+- autorefs:
+    resolve_closest: true
 - mkdocstrings:
     handlers:
       python:
@@ -87,6 +114,9 @@ plugins:
           signature_crossrefs: true
           summary: true
           unwrap_annotated: true
+validation:
+  links:
+    anchors: warn
 extra_javascript:
 - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML
 nav:
@@ -158,9 +188,3 @@ nav:
     - S3Connection: api/storage/S3Connection.md
     - Loader: api/storage/Loader.md
     - Saver: api/storage/Saver.md
-    - write_dataframe: api/storage/write_dataframe.md
-    - write_dataframe_with_report: api/storage/write_dataframe_with_report.md
-    - fact_table_exists: api/storage/fact_table_exists.md
-    - changes_since: api/storage/changes_since.md
-    - current_snapshot: api/storage/current_snapshot.md
-    - TableChanges: api/storage/TableChanges.md

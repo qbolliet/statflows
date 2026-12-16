@@ -5,15 +5,26 @@ Frozen behaviour: a Comext-like response holding the partner ``"NA"``
 null), product codes keep their leading zeros, and an identical second write
 changes no row (idempotence).
 
-Requires the "ducklake" extra: the ``ducklake_conn`` fixture skips otherwise.
+Requires the "ducklake" extra: the module is skipped at collection otherwise.
 """
 
 from __future__ import annotations
 
-from statflows.core.client import AbstractSDMXClient
-from statflows.core.parsing import resolve_key_columns
-from statflows.core.structures import DataflowStructure, DimensionInfo
-from statflows.storage.ducklake.tables import FACT_TABLE, write_dataframe_with_report
+import pytest
+
+pytest.importorskip(
+    "dt_ducklake_manager",
+    reason="requiert l'extra « ducklake » (dt_ducklake_manager absent)",
+)
+
+from dt_ducklake_manager.tables import (  # noqa: E402
+    FACT_TABLE,
+    write_dataframe_with_report,
+)
+
+from statflows.core.client import AbstractSDMXClient  # noqa: E402
+from statflows.core.parsing import resolve_key_columns  # noqa: E402
+from statflows.core.structures import DataflowStructure, DimensionInfo  # noqa: E402
 
 # Dimensions du jeu Comext DS-045409
 DIMENSIONS = ["freq", "reporter", "partner", "product", "flow", "indicators"]
