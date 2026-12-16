@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0](https://github.com/qbolliet/statflows/compare/v0.4.1...v0.5.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **storage:** statflows.storage.ducklake is removed. Import the table helpers from dt_ducklake_manager.tables, and pass time_column="TIME_PERIOD" to changes_since to keep min_time_period.
+
+### Features
+
+* **storage:** delegate DuckLake table helpers to dt-ducklake-manager ([550ef13](https://github.com/qbolliet/statflows/commit/550ef13cab294a67d328f49130a820794d325ecf))
+* **storage:** remove the statflows.storage.ducklake subpackage ([baf8b47](https://github.com/qbolliet/statflows/commit/baf8b47b1aec856c2192aa136331393cdcd32272))
+
+
+### Bug Fixes
+
+* **storage:** make the s3fs backend consistent with boto3 ([b3295dc](https://github.com/qbolliet/statflows/commit/b3295dcf6ad80262bb66c15d7c07899abaa06973))
+
+
+### Documentation
+
+* fix formulations ([7070a9b](https://github.com/qbolliet/statflows/commit/7070a9b5a57922bea1a0b12873a820bc98d92351))
+* format markdown files ([83fbfa6](https://github.com/qbolliet/statflows/commit/83fbfa6dcb67fbd88403c92557915d55bbec1386))
+* init french documentation ([82b11bb](https://github.com/qbolliet/statflows/commit/82b11bb03fbdc97384a93653163f3484e049a92e))
+* **storage:** point DuckLake helpers to dt-ducklake-manager ([2311c71](https://github.com/qbolliet/statflows/commit/2311c718b72e5635528de22adf076bf76bc25fee))
+
 ## [0.4.1](https://github.com/qbolliet/statflows/compare/v0.4.0...v0.4.1) (2026-10-29)
 
 
