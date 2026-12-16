@@ -143,7 +143,14 @@ class S3Connection:
         # Cas où le gestionnaire est s3fs
         elif self.s3_package == "s3fs":
             # Connexion au client S3
+            # Identifiants non renseignés : résolution par la chaîne botocore.
+            # Cache des listings désactivé : les registres peuvent être écrits
+            # par un autre processus, les lectures doivent refléter le bucket
+            kwargs.setdefault("use_listings_cache", False)
             self.s3 = S3FileSystem(
+                key=aws_access_key_id,
+                secret=aws_secret_access_key,
+                token=aws_session_token,
                 client_kwargs={
                     "endpoint_url": (
                         endpoint_url

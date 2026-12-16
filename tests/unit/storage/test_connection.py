@@ -142,7 +142,12 @@ def test_s3fs_explicit_endpoint(s3fs_class: MagicMock) -> None:
     assert result is conn
     assert conn.s3 is s3fs_class.return_value
     s3fs_class.assert_called_once_with(
-        client_kwargs={"endpoint_url": "https://s3.example.test"}, anon=False
+        key=None,
+        secret=None,
+        token=None,
+        client_kwargs={"endpoint_url": "https://s3.example.test"},
+        anon=False,
+        use_listings_cache=False,
     )
 
 
@@ -154,7 +159,11 @@ def test_s3fs_endpoint_from_environment(
     S3Connection(s3_package="s3fs")._connect()
 
     s3fs_class.assert_called_once_with(
-        client_kwargs={"endpoint_url": "https://minio.test:9000"}
+        key=None,
+        secret=None,
+        token=None,
+        client_kwargs={"endpoint_url": "https://minio.test:9000"},
+        use_listings_cache=False,
     )
 
 
