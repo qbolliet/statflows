@@ -38,7 +38,10 @@ uv run mkdocs build --strict           # build; fails on any warning
 ## Language conventions
 
 - **Code comments** (`#`): in **French**.
-- **Docstrings** (Google style), **README** and **documentation site**: in **English**.
+- **Docstrings** (Google style) and **README**: in **English**.
+- **Documentation site**: in **English** and in **French** (`page.md` and `page.fr.md`),
+  except the API reference, which stays in English. See "Bilingual documentation"
+  in `docs/development.md` for the writing rules and the draw.io diagrams.
 - **CONTRIBUTING**: in **English**.
 
 The API reference (`docs/api/`) is generated from the docstrings by

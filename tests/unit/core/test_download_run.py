@@ -42,6 +42,8 @@ pytest.importorskip(
     reason="requiert l'extra « ducklake » (dt_ducklake_manager absent)",
 )
 
+from dt_ducklake_manager.tables import WriteResult  # noqa: E402
+
 import statflows.core.download as download_module  # noqa: E402
 from statflows.core.download import (  # noqa: E402
     SDMXDownloader,
@@ -62,7 +64,6 @@ from statflows.core.structures import (  # noqa: E402
 )
 from statflows.sources.eurostat.client import EurostatClient  # noqa: E402
 from statflows.sources.eurostat.queries import EurostatQueryRequestV30  # noqa: E402
-from statflows.storage.ducklake.tables import WriteResult  # noqa: E402
 from statflows.storage.json import Loader, Saver  # noqa: E402
 from tests.utils.fake_sdmx import (  # noqa: E402
     T0,

@@ -55,15 +55,6 @@ def test_storage_json_importable_without_s3_extra() -> None:
     assert callable(Loader) and callable(Saver)
 
 
-def test_ducklake_subpackage_importable_without_the_extra() -> None:
-    # ``tables`` importe ``dt_ducklake_manager`` paresseusement (corps de
-    # ``write_dataframe``) : le module s'importe toujours.
-    import statflows.storage.ducklake.tables as tables
-
-    assert tables.FACT_TABLE == "fact_table"
-    assert callable(tables.fact_table_exists)
-
-
 def test_extra_bearing_modules_are_not_imported_eagerly(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -75,4 +66,3 @@ def test_extra_bearing_modules_are_not_imported_eagerly(
     importlib.import_module("statflows")
 
     assert "statflows.core.download" not in sys.modules
-    assert "statflows.storage.ducklake.tables" not in sys.modules

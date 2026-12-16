@@ -1,8 +1,8 @@
 """Mounting of a DuckLake catalog on a temporary file, without an external connector.
 
 Reproduces the pipeline's mounting (``duckdb.connect(":memory:")`` +
-``INSTALL/LOAD ducklake`` + ``ATTACH 'ducklake:...'``) to exercise the helpers of
-:mod:`statflows.storage.ducklake.tables` on a real catalog.
+``INSTALL/LOAD ducklake`` + ``ATTACH 'ducklake:...'``) to exercise the DuckLake
+writes of the download orchestrator on a real catalog.
 """
 
 from __future__ import annotations

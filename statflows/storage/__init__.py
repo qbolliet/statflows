@@ -3,7 +3,8 @@
 ``S3Connection`` is shared by the JSON registries (:mod:`statflows.storage.json`)
 and, on the consuming project side, by the tabular loaders that inherit from it.
 Its import is **deferred**: the class depends on ``boto3`` (``s3`` extra), whereas
-:mod:`statflows.storage.ducklake` must remain importable without that extra.
+:mod:`statflows.storage.json` must remain importable and usable locally without
+that extra.
 """
 
 from __future__ import annotations

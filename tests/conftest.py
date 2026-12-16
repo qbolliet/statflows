@@ -3,8 +3,8 @@
 Layout:
 
 - ``tests/unit/`` — unit tests, mirroring the package layout
-  (``core/``, ``sources/``, ``storage/json/``, ``storage/ducklake/``). No
-  external service: local I/O and pure logic.
+  (``core/``, ``sources/``, ``storage/json/``). No external service: local
+  I/O and pure logic.
 - ``tests/integration/`` — end-to-end against simulated services: S3 through
   ``moto``, file-based DuckLake catalog. Fixtures live in
   ``tests/integration/conftest.py``; every test there is automatically marked
