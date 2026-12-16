@@ -83,7 +83,9 @@ Comme le repère appartient au consommateur, une exécution en aval sautée ou �
 ```python
 from dt_ducklake_manager.tables import changes_since, current_snapshot
 
-pinned = current_snapshot(conn, "db")  # Lecture de chaque table d'entrée À ce snapshot (VERSION => pinned)
+pinned = current_snapshot(
+    conn, "db"
+)  # Lecture de chaque table d'entrée À ce snapshot (VERSION => pinned)
 changes = changes_since(
     conn,
     "db",
@@ -92,7 +94,10 @@ changes = changes_since(
     key_columns=["classification", "TIME_PERIOD"],
     until_snapshot=pinned,
 )
-for classification, period in changes.changed_keys:  # Lignes insérées, modifiées ou supprimées
+for (
+    classification,
+    period,
+) in changes.changed_keys:  # Lignes insérées, modifiées ou supprimées
     recompute(classification, period)
 save_my_watermark(changes.current_snapshot)  # Égal à pinned
 ```

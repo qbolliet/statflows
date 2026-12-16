@@ -69,9 +69,7 @@ from statflows import iter_registry_entries
 for entry in iter_registry_entries(
     "registries/eurostat_last_download.json", bucket="my-bucket"
 ):
-    print(
-        entry.identity_key, entry.dataflow, entry.last_download
-    )  # RegistryEntry figé
+    print(entry.identity_key, entry.dataflow, entry.last_download)  # RegistryEntry figé
 ```
 
 ## Conditionner les étapes en aval
