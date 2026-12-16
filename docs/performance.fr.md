@@ -2,7 +2,7 @@
 
 ## Coût du mode par défaut
 
-Par défaut, `download_updates` et `SDMXDownloader` reproduisent le comportement historique. **Chaque** requête non vide a sa propre transaction DuckLake (upsert, audit, etc.) et **tout le registre** est réécrit après chaque requête. Ce mode est sûr, mais coûteux sur un rattrapage complet (10⁴ à 10⁵ requêtes). Le registre pèse plusieurs dizaines de Mo, et le réécrire à répétition a un coût quadratique. De plus, chaque requête crée des snapshots et des fichiers Parquet.
+Par défaut, `download_updates` et `SDMXDownloader` ont une logique strictement incrémentale dans laquelle chaque requête est téléchargée et sauvegardée en base de données l'une après l'autre. **Chaque** requête non vide a ainsi sa propre transaction DuckLake (upsert, audit, etc.) et **tout le registre** est réécrit après chaque requête. Ce mode est sûr, mais coûteux sur un rattrapage complet (qui peut concerner 10 000 à 100 000 requêtes par exemple). Le registre pèse plusieurs dizaines de Mo, et le réécrire à répétition a un coût quadratique. De plus, chaque requête crée des snapshots et des fichiers Parquet.
 
 Le banc de test (`tests/integration/core/test_download_buffering.py`) a mesuré ces coûts avec 2 000 requêtes dont 100 non vides, 2 *dataflows* et un registre sur S3 simulé.
 
@@ -14,6 +14,8 @@ Le banc de test (`tests/integration/core/test_download_buffering.py`) a mesuré 
 Un upsert de `dt-ducklake-manager` crée deux snapshots. Le premier correspond à l'écriture de la table de faits et le second à l'horodatage `dataset_metadata.updated_at`.
 
 ## Paramètres
+
+La fonction de téléchargement peut ainsi être paramétrée de manière à contrôler plus finement les écritures en base de données.
 
 | Paramètre                | Défaut | Effet |
 |--------------------------|--------|-------|
@@ -29,7 +31,7 @@ Un upsert de `dt-ducklake-manager` crée deux snapshots. Le premier correspond �
 
 ## Invariant du registre
 
-Une entrée du registre n'avance **jamais** avant l'écriture réussie des données de sa requête. Les lots se construisent **par schéma** (un par *dataflow*), puis sont concaténés et dédupliqués par clé primaire (la dernière valeur l'emporte). Les entrées de leurs requêtes ne sont validées qu'après l'écriture du lot.
+Une entrée du registre n'avance **jamais** avant l'écriture réussie des données de sa requête. Lors d'un téléchargement par lot, dans lequel plusieurs téléchargements sont effectués successivement avant l'écriture de leurs résultats en base de données, les lots se construisent **par schéma** (un par *dataflow*), puis sont concaténés et dédupliqués par clé primaire (la dernière valeur l'emporte). Les entrées de leurs requêtes ne sont validées qu'après l'écriture du lot.
 
 Si l'écriture d'un lot échoue, aucune de ses entrées n'avance. L'erreur est comptée pour chacune de ses requêtes dans le `DownloadReport`, ces requêtes seront retéléchargées à l'exécution suivante, et l'exécution continue. Une requête vide valide son entrée immédiatement.
 
@@ -45,19 +47,19 @@ Un `SIGTERM` interrompt la récupération en cours, mais jamais une écriture Du
 
 ## Mémoire
 
-Les DataFrames d'un lot restent en mémoire jusqu'à son écriture. L'empreinte est donc bornée par `write_batch_rows` multiplié par le nombre de *dataflows* actifs.
+Les DataFrames téléchargés au sein d'un lot restent en mémoire jusqu'à son écriture. L'empreinte est donc bornée par `write_batch_rows` multiplié par le nombre de *dataflows* actifs.
 
 ## Rejeu sans nouvelles données
 
-Lors d'un rejeu où rien n'a changé, chaque requête demande seulement au fournisseur si ses données ont été mises à jour. Cette réponse est mise en cache par exécution (un appel par dataflow et par version pour Eurostat, un par période pour Comtrade). Eurostat la lit dans l'artefact du dataflow (quelques kilo-octets) plutôt que dans la contrainte de données. Cette contrainte pèse environ 1 Mo pour le dataflow Comext `DS-045409`, et son analyse seule prenait environ 20 ms par requête.
+Lors d'un rejeu où rien n'a changé, chaque requête demande seulement au fournisseur si ses données ont été mises à jour. Cette réponse est mise en cache par exécution (un appel par dataflow et par version pour Eurostat, un par période pour Comtrade). Eurostat la lit dans l'artefact du dataflow (quelques kilo-octets) plutôt que dans la contrainte de données.
 
-Sur 2 000 requêtes hors ligne (registre fragmenté en 27 fragments, persisté toutes les 500 requêtes), l'orchestrateur lui-même coûte alors environ 0,7 ms par requête. Tout ce qui subsiste dans un long rejeu se dépense hors de `statflows`. `DownloadReport.callback_seconds` mesure le temps passé dans le callback `on_query_complete` (par exemple un appel synchrone à un outil de suivi d'expériences pour chaque requête).
+Sur 2 000 requêtes hors ligne (registre fragmenté en 27 fragments, persisté toutes les 500 requêtes), l'orchestrateur lui-même coûte alors environ 0,7 ms par requête. Tout ce qui subsiste dans un long rejeu est ainsi lié à des logiques en dehors de `statflows`. `DownloadReport.callback_seconds` mesure à cette fin le temps passé dans le callback `on_query_complete` (par exemple un appel synchrone à un outil de suivi d'expériences pour chaque requête).
 
 ## Registre fragmenté
 
 Avec `registry_shard_key`, le registre `registries/x_last_download.json` devient un répertoire `registries/x_last_download/<fragment>.json`. Un registre existant en fichier unique est migré à la première persistance (les entrées des requêtes absentes de l'exécution vont dans `_default.json`). Le fichier historique reste en place. À la lecture, les deux formats sont fusionnés et la date la plus récente l'emporte.
 
-Une écriture ne coûte que les fragments touchés depuis la persistance précédente. Il faut donc choisir une clé **corrélée à l'ordre de traitement**, par exemple le déclarant si la liste de requêtes l'itère dans la boucle externe. Sinon, chaque persistance touche tous les fragments.
+Une écriture ne coûte que les fragments touchés depuis la persistance précédente. Il faut donc choisir une clé **corrélée à l'ordre de traitement**, par exemple une dimension sur laquelle itère la boucle de téléchargement, sinon, chaque persistance toucherait tous les fragments.
 
 Les étapes en aval lisent le registre sans dépendre de son format.
 
@@ -74,7 +76,7 @@ for entry in iter_registry_entries(
 
 ## Conditionner les étapes en aval
 
-`last_download` avance à chaque téléchargement réussi, même quand rien n'a changé, et il pilote la priorisation. Pour décider si les étapes en aval doivent s'exécuter, on utilise `entry.last_modified` (et `entry.last_modified_snapshot`). Ces champs n'avancent que lorsque le téléchargement a réellement inséré ou modifié des lignes dans DuckLake. Pour savoir quoi recalculer, on lit le flux de changements de DuckLake à partir d'un repère conservé par l'étape en aval.
+`last_download` avance à chaque téléchargement réussi, même quand rien n'a changé, et il pilote donc la priorisation dans le téléchargement des requêtes. Pour décider si les étapes en aval doivent s'exécuter, on utilise `entry.last_modified` (et `entry.last_modified_snapshot`). Ces champs n'avancent que lorsque le téléchargement a réellement inséré ou modifié des lignes dans DuckLake. Pour savoir quoi recalculer, on lit le flux de changements de DuckLake à partir d'un repère conservé par l'étape en aval.
 
 ```python
 from dt_ducklake_manager.tables import changes_since
@@ -121,7 +123,7 @@ report = download_updates(
 assert report.rows_pending_at_stop == 0
 ```
 
-Sur 10⁵ requêtes, le registre passe de 10⁵ réécritures complètes à une centaine de persistances limitées aux fragments touchés. Le catalogue passe d'une transaction par requête non vide à une par tranche de 500 (plus un lot partiel par *dataflow* en fin d'exécution).
+Sur 100 000 requêtes, le registre passe de 100 000 réécritures complètes à une centaine de persistances limitées aux fragments touchés. Le catalogue passe alors d'une transaction par requête non vide à une par tranche de 500 (plus un lot partiel par *dataflow* en fin d'exécution).
 
 ## Listes de codes avec libellés
 

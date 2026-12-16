@@ -2,7 +2,7 @@
 
 ## Registres JSON
 
-`statflows.storage.json` fournit [`Loader`][statflows.storage.json.loader.Loader] et [`Saver`][statflows.storage.json.saver.Saver], qui lisent et écrivent des documents JSON sur le système de fichiers local ou, quand `bucket=...` est donné, sur S3.
+`statflows.storage.json` fournit [`Loader`][statflows.storage.json.loader.Loader] et [`Saver`][statflows.storage.json.saver.Saver], qui lisent et écrivent des documents JSON sur le système de fichiers local ou, quand `bucket=...` est fourni, sur S3.
 
 - Le chemin cible doit se terminer par `.json`.
 - Les écritures locales sont **atomiques** (fichier temporaire puis renommage).

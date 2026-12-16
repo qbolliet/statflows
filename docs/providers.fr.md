@@ -15,7 +15,7 @@ Les deux clients dérivent de [`AbstractSDMXClient`][statflows.core.client.Abstr
 
 1. Le **constructeur d'endpoint** ([`SDMXEndpointBuilder`][statflows.core.sdmx.SDMXEndpointBuilder]) construit l'URL, les en-têtes et les paramètres pour la version d'API choisie.
 2. Le **limiteur de débit** bloque l'appel jusqu'à ce que le quota du fournisseur l'autorise.
-3. La réponse (CSV, SDMX-JSON ou SDMX-ML) est **analysée** en `pandas.DataFrame`.
+3. La réponse (CSV, SDMX-JSON ou SDMX-ML) est **transformée** en `pandas.DataFrame`.
 4. La structure du *dataflow* ([`DataflowStructure`][statflows.core.structures.DataflowStructure]) est mise en cache dans un [`DataflowStructureRegistry`][statflows.core.structures.DataflowStructureRegistry]. Ce cache permet de désigner les dimensions par leur **nom ou leur position**.
 
 ```python
@@ -36,7 +36,7 @@ Comtrade ne suit pas SDMX. `ComtradeClient.get_data` envoie une requête tariffl
 
 ## Téléchargements incrémentaux d'un nouveau fournisseur
 
-Un fournisseur dont l'API offre un filtre « mis à jour après » côté serveur implémente directement `fetch_updates`, comme OECD. Dans les autres cas, on place d'abord [`FreshnessCheckMixin`][statflows.core.client.FreshnessCheckMixin] parmi les classes parentes et on implémente deux méthodes. Le mixin apporte le gabarit, le cache par exécution et ses compteurs.
+Un fournisseur dont l'API offre un filtre « mis à jour après » côté serveur implémente directement `fetch_updates`, comme c'est le cas pour le client OCDE. Dans les autres cas, on place d'abord [`FreshnessCheckMixin`][statflows.core.client.FreshnessCheckMixin] parmi les classes parentes et on implémente deux méthodes `_freshness_key` qui détermine la clé commune à toutes les requêtes d'un dataflow et `_fetch_last_update` qui permet à partir de cette clé de déterminer la dernière date de mise à jour du dataflow. Le mixin apporte le gabarit, le cache par exécution et ses compteurs.
 
 ```python
 from statflows.core.client import AbstractSDMXClient, FreshnessCheckMixin

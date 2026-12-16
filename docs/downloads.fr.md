@@ -37,7 +37,7 @@ Un dataflow Eurostat interrogé par 1000 requêtes coûte donc **une** requête 
 - Une date de dernière mise à jour strictement postérieure à `since` déclenche toujours le téléchargement. Une date inconnue (recherche échouée ou aucune date publiée) déclenche un rafraîchissement par précaution.
 - Une recherche échouée est mémorisée pendant `FRESHNESS_FAILURE_TTL` secondes (5 minutes par défaut) avant une nouvelle tentative. Un fournisseur indisponible ne coûte donc pas une recherche vouée à l'échec par requête, et une courte panne n'oblige pas à rafraîchir toute l'exécution. Comtrade mémorise l'échec pour toute l'exécution à cause de son quota quotidien.
 - Une requête sautée sur une réponse en cache voit la date de son entrée de registre fixée à l'instant où cette réponse a été demandée, et non au début de la requête. Une mise à jour publiée pendant l'exécution est donc détectée à l'exécution suivante.
-- L'orchestrateur appelle le client depuis un seul thread. Un client ne doit pas être partagé entre plusieurs threads.
+- L'orchestrateur appelle le client depuis un seul thread. Un client ne doit donc pas être partagé entre plusieurs threads.
 
 ### Observabilité
 
@@ -45,7 +45,7 @@ Chaque `QueryReport.freshness` compte les recherches envoyées (`n_checks`), les
 
 ## Limite de durée et arrêt propre
 
-`max_runtime` (23 heures par défaut) arrête la boucle entre deux requêtes une fois l'échéance écoulée. Sur `SIGTERM` (par exemple l'arrêt d'un pod Kubernetes), la récupération en cours est interrompue, les écritures en attente et le registre sont vidés, et `run()` renvoie son rapport avec `stopped_early=True`.
+`max_runtime` (23 heures par défaut) arrête la boucle entre deux requêtes une fois l'échéance écoulée. Dans le cas d'un `SIGTERM` (par exemple l'arrêt d'un pod Kubernetes), la récupération en cours est interrompue, les écritures en attente et le registre sont vidés, et `run()` renvoie son rapport avec `stopped_early=True`.
 
 ## Lecture du registre
 
@@ -74,7 +74,7 @@ if changes.modified:
     save_my_watermark(changes.current_snapshot)  # seulement une fois l'étape réussie
 ```
 
-Comme le repère appartient au consommateur, une exécution en aval sautée ou échouée ne fait rien perdre, car l'appel suivant couvre tous les snapshots écoulés. Un snapshot qui n'a fait qu'horodater des métadonnées (un upsert inchangé) ne compte pas comme un changement. La colonne de temps est un argument explicite. En passant la dimension temporelle SDMX, `TIME_PERIOD`, on obtient `min_time_period` (sans `time_column`, il vaut `None`).
+Comme le repère appartient au consommateur, une exécution en aval sautée ou échouée ne fait perdre aucune information dans la base de données générée par le téléchargement dans statflows, car l'appel suivant couvre tous les snapshots écoulés. Un snapshot qui n'a fait qu'horodater des métadonnées (un upsert inchangé) ne compte pas comme un changement. La colonne de temps est un argument explicite. En passant la dimension temporelle SDMX, `TIME_PERIOD`, on obtient `min_time_period` (sans `time_column`, il vaut `None`).
 
 ### Tranches touchées et lectures épinglées
 
@@ -102,4 +102,4 @@ save_my_watermark(changes.current_snapshot)  # Égal à pinned
 !!! warning "Expiration des snapshots"
     `changes_since` lève `ValueError` quand les snapshots qui suivent le repère ont expiré (`ducklake_expire_snapshots`). Les changements ne peuvent alors plus être connus. Il faut tout recalculer et repartir de `changes_since(..., None)`. La durée de conservation des snapshots doit dépasser l'intervalle entre deux exécutions en aval.
 
-Pour les gros rattrapages, la page [Performance et volume](performance.md) donne les réglages utiles.
+Pour les gros rattrapages, la page [Performance et volume](performance.md) donne des réglages utiles.

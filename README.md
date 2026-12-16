@@ -162,7 +162,7 @@ observations (incremental mode), based on the dates recorded in
 <!-- --8<-- [start:performance] -->
 ### Cost of the default mode
 
-By default, `download_updates` and `SDMXDownloader` reproduce the historical behaviour. **Every** non-empty query gets its own DuckLake transaction (upsert, audit, etc.) and **the whole registry** is rewritten after each query. This mode is safe but expensive on a full catch-up (10⁴ to 10⁵ queries). The registry weighs several tens of MB, and rewriting it repeatedly has a quadratic cost. In addition, each query creates snapshots and Parquet files.
+By default, `download_updates` and `SDMXDownloader` follow a strictly incremental logic in which each query is downloaded and saved to the database one after the other. **Every** non-empty query thus gets its own DuckLake transaction (upsert, audit, etc.) and **the whole registry** is rewritten after each query. This mode is safe but expensive on a full catch-up (which can involve 10,000 to 100,000 queries, for example). The registry weighs several tens of MB, and rewriting it repeatedly has a quadratic cost. In addition, each query creates snapshots and Parquet files.
 
 The test bench (`tests/integration/core/test_download_buffering.py`) measured these costs with 2,000 queries of which 100 non-empty, 2 *dataflows* and a registry on simulated S3.
 
@@ -174,6 +174,8 @@ The test bench (`tests/integration/core/test_download_buffering.py`) measured th
 A `dt-ducklake-manager` upsert creates two snapshots. The first one is the write of the fact table and the second one is the `dataset_metadata.updated_at` timestamp.
 
 ### Parameters
+
+The download function can thus be parameterised to control more finely the writes to the database.
 
 | Parameter                | Default | Effect |
 |--------------------------|---------|--------|
@@ -189,7 +191,7 @@ A `dt-ducklake-manager` upsert creates two snapshots. The first one is the write
 
 ### Registry invariant
 
-A registry entry **never** advances before the data of its query has been successfully written. Batches are built **per schema** (one per *dataflow*), then concatenated and deduplicated by primary key (the last value wins). The entries of their queries are only validated after the batch has been written.
+A registry entry **never** advances before the data of its query has been successfully written. In a batch download, where several downloads are performed in succession before their results are written to the database, batches are built **per schema** (one per *dataflow*), then concatenated and deduplicated by primary key (the last value wins). The entries of their queries are only validated after the batch has been written.
 
 If a batch write fails, none of its entries advance. The error is counted for each of its queries in the `DownloadReport`, these queries are downloaded again on the next run, and the run continues. An empty query validates its entry immediately.
 
@@ -205,19 +207,19 @@ A `SIGTERM` interrupts the fetch in progress, but never a DuckLake write nor a r
 
 ### Memory
 
-The DataFrames of a batch stay in memory until it is written. The footprint is therefore bounded by `write_batch_rows` multiplied by the number of active *dataflows*.
+The DataFrames downloaded within a batch stay in memory until it is written. The footprint is therefore bounded by `write_batch_rows` multiplied by the number of active *dataflows*.
 
 ### Replay with no new data
 
-On a replay where nothing changed, each query only asks the provider whether its data was updated. This answer is cached per run (one call per Eurostat dataflow and version, one per Comtrade period). Eurostat reads it from the dataflow artefact (a few kilobytes) rather than from the data constraint. This constraint weighs about 1 MB for the Comext dataflow `DS-045409`, and its parsing alone took about 20 ms per query.
+On a replay where nothing changed, each query only asks the provider whether its data was updated. This answer is cached per run (one call per Eurostat dataflow and version, one per Comtrade period). Eurostat reads it from the dataflow artefact (a few kilobytes) rather than from the data constraint.
 
-On 2,000 offline queries (registry sharded into 27 fragments, persisted every 500 queries), the orchestrator itself then costs about 0.7 ms per query. Whatever remains in a long replay is spent outside `statflows`. `DownloadReport.callback_seconds` measures the time spent in the `on_query_complete` callback (for example one synchronous call to an experiment tracker per query).
+On 2,000 offline queries (registry sharded into 27 fragments, persisted every 500 queries), the orchestrator itself then costs about 0.7 ms per query. Whatever remains in a long replay is thus tied to logic outside `statflows`. `DownloadReport.callback_seconds` measures to that end the time spent in the `on_query_complete` callback (for example one synchronous call to an experiment tracker per query).
 
 ### Sharded registry
 
 With `registry_shard_key`, the registry `registries/x_last_download.json` becomes a directory `registries/x_last_download/<shard>.json`. An existing single-file registry is migrated on the first persistence (entries of queries absent from the run go to `_default.json`). The historical file stays in place. On read, both formats are merged and the most recent date wins.
 
-A write only costs the shards touched since the previous persistence. It is therefore best to choose a key **correlated with the processing order**, for example the reporter if the query list iterates over it in the outer loop. Otherwise, every persistence touches all the shards.
+A write only costs the shards touched since the previous persistence. It is therefore best to choose a key **correlated with the processing order**, for example a dimension over which the download loop iterates, otherwise every persistence would touch all the shards.
 
 Downstream steps read the registry without depending on its format.
 
@@ -234,7 +236,7 @@ for entry in iter_registry_entries(
 
 ### Conditioning downstream steps
 
-`last_download` moves at every successful download, even when nothing changed, and it drives the prioritisation. To decide whether downstream steps must run, they check `entry.last_modified` (and `entry.last_modified_snapshot`). These fields only move when the download actually inserted or updated rows in DuckLake. To know what to recompute, they read DuckLake's change feed from a watermark that they keep.
+`last_download` moves at every successful download, even when nothing changed, and it therefore drives the prioritisation of the queries to download. To decide whether downstream steps must run, they check `entry.last_modified` (and `entry.last_modified_snapshot`). These fields only move when the download actually inserted or updated rows in DuckLake. To know what to recompute, they read DuckLake's change feed from a watermark that they keep.
 
 ```python
 from dt_ducklake_manager.tables import changes_since
@@ -281,7 +283,7 @@ report = download_updates(
 assert report.rows_pending_at_stop == 0
 ```
 
-On 10⁵ queries, the registry goes from 10⁵ full rewrites to about a hundred persistences limited to the touched shards. The catalog goes from one transaction per non-empty query to one per slice of 500 (plus one partial batch per *dataflow* at the end of the run).
+On 100,000 queries, the registry goes from 100,000 full rewrites to about a hundred persistences limited to the touched shards. The catalog then goes from one transaction per non-empty query to one per slice of 500 (plus one partial batch per *dataflow* at the end of the run).
 
 ### Codelists with labels
 
