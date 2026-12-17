@@ -13,7 +13,9 @@ from statflows.core import rate_limiter as rl
 from statflows.core.rate_limiter import (
     CompositeRateLimiter,
     RateLimiter,
+    RateLimitExceeded,
     build_rate_limiter,
+    wait_budget,
 )
 
 
@@ -89,6 +91,30 @@ def test_acquire_waits_for_oldest_request_to_leave_the_window(clock) -> None:
     clock.now += 2  # la plus ancienne a 5 s, il en reste 5 avant sortie de fenêtre
     limiter.acquire()
     assert clock.slept == [pytest.approx(5.0)]
+
+
+def test_short_waits_ignore_the_deadline(clock) -> None:
+    limiter = RateLimiter(1, "minutes")
+    limiter.acquire()
+
+    # Échéance déjà dépassée : la requête en cours se termine
+    with wait_budget(lambda: -1.0):
+        limiter.acquire()
+
+    assert clock.slept == [60.0]
+
+
+def test_refused_wait_records_nothing_and_budget_is_restored(clock) -> None:
+    limiter = RateLimiter(1, "days")
+    limiter.acquire()
+
+    with wait_budget(lambda: 10.0), pytest.raises(RateLimitExceeded):
+        limiter.acquire()
+    assert limiter.get_stats().n_acquisitions == 1
+
+    # Hors du bloc, attente normale
+    limiter.acquire()
+    assert clock.slept == [86400.0]
 
 
 def test_remaining_requests_recover_once_window_has_elapsed(clock) -> None:

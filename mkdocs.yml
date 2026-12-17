@@ -143,6 +143,7 @@ nav:
     - RateLimiter: api/core/RateLimiter.md
     - CompositeRateLimiter: api/core/CompositeRateLimiter.md
     - build_rate_limiter: api/core/build_rate_limiter.md
+    - RateLimitExceeded: api/core/RateLimitExceeded.md
     - RegistryEntry: api/core/RegistryEntry.md
     - iter_registry_entries: api/core/iter_registry_entries.md
     - DownloadReport: api/core/DownloadReport.md
