@@ -16,7 +16,6 @@
     },
     "premium_institutional": {
       "RATE_LIMIT": [
-        { "requests": 1, "unit": "seconds", "count": 1 },
         { "requests": 1, "unit": "seconds", "count": 1 }
       ],
       "LIMIT": 250000
