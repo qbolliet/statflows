@@ -47,6 +47,17 @@ Each `QueryReport.freshness` counts the lookups sent (`n_checks`), the answers s
 
 `max_runtime` (23 hours by default) stops the loop between two queries once the deadline has elapsed. In the case of a `SIGTERM` (for example a Kubernetes pod being stopped), the fetch in progress is aborted, pending writes and the registry are flushed, and `run()` returns its report with `stopped_early=True`.
 
+### Exhausted quota
+
+A daily quota can ask for a wait of almost 24 hours in the middle of a query. The run stops instead, in two cases:
+
+- the rate limiter would have to wait more than a minute **and** beyond the `max_runtime` deadline. Such a wait is never started. Shorter waits (limits per second or per minute) are unchanged, as is every wait when `max_runtime=None`;
+- the provider refuses a call for an exhausted quota, with or without deadline. This is currently detected for Comtrade only (HTTP 429 with the message "Rate limit exceeded", once the short retries are exhausted). Any other refusal, an invalid key included, remains a query error.
+
+The query in progress is neither recorded nor counted as failed: it is downloaded again at the next run. Pending writes and the registry are flushed, and the report carries `stopped_early=True` with the cause in `stop_reason`.
+
+Outside the orchestrator, a Comtrade client raises [`RateLimitExceeded`][statflows.core.rate_limiter.RateLimitExceeded] on such a refusal. It does not derive from `Exception`, so `except Exception` does not catch it.
+
 ## Reading the registry
 
 Downstream steps read the registry with [`iter_registry_entries`][statflows.core.registry.iter_registry_entries]. This function works whether the registry is a single file or sharded, local or on S3, and it yields frozen [`RegistryEntry`][statflows.core.registry.RegistryEntry] objects.

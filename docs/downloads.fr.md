@@ -47,6 +47,17 @@ Chaque `QueryReport.freshness` compte les recherches envoyées (`n_checks`), les
 
 `max_runtime` (23 heures par défaut) arrête la boucle entre deux requêtes une fois l'échéance écoulée. Dans le cas d'un `SIGTERM` (par exemple l'arrêt d'un pod Kubernetes), la récupération en cours est interrompue, les écritures en attente et le registre sont vidés, et `run()` renvoie son rapport avec `stopped_early=True`.
 
+### Quota épuisé
+
+Un quota journalier peut imposer une attente de près de 24 heures au milieu d'une requête. L'exécution s'arrête alors, dans deux cas :
+
+- le limiteur de débit devrait attendre plus d'une minute **et** au-delà de l'échéance `max_runtime`. Une telle attente n'est jamais entamée. Les attentes plus courtes (limites par seconde ou par minute) sont inchangées, comme toute attente avec `max_runtime=None` ;
+- le fournisseur refuse un appel pour quota épuisé, avec ou sans échéance. Cette détection ne concerne pour l'instant que Comtrade (HTTP 429 avec le message « Rate limit exceeded », après épuisement des courtes retentatives). Tout autre refus, clé invalide comprise, reste une erreur de la requête.
+
+La requête en cours n'est ni enregistrée ni comptée en échec : elle est reprise à l'exécution suivante. Les écritures en attente et le registre sont vidés, et le rapport porte `stopped_early=True` avec le motif dans `stop_reason`.
+
+En dehors de l'orchestrateur, un client Comtrade lève [`RateLimitExceeded`][statflows.core.rate_limiter.RateLimitExceeded] sur un tel refus. Elle ne dérive pas de `Exception` : `except Exception` ne l'attrape donc pas.
+
 ## Lecture du registre
 
 Les étapes en aval lisent le registre avec [`iter_registry_entries`][statflows.core.registry.iter_registry_entries]. Cette fonction marche que le registre soit un fichier unique ou fragmenté, local ou sur S3, et elle produit des objets [`RegistryEntry`][statflows.core.registry.RegistryEntry] figés.

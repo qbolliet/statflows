@@ -62,6 +62,25 @@ On peut aussi surcharger `_fetch_incremental(query, n_observations)` (par défau
 
 Chaque client applique les limites déclarées dans `parameters/<provider>.json` au moyen d'un [`RateLimiter`][statflows.core.rate_limiter.RateLimiter] (fenêtre glissante), ou d'un [`CompositeRateLimiter`][statflows.core.rate_limiter.CompositeRateLimiter] quand plusieurs limites s'appliquent en même temps. Les temps d'attente et les nombres de requêtes apparaissent dans les [`HttpStats`][statflows.core.reports.HttpStats] et les [`RateLimitStats`][statflows.core.reports.RateLimitStats] de chaque rapport.
 
+### Abonnements Comtrade
+
+L'argument `subscription` de `ComtradeClient` doit correspondre à l'offre de la clé d'abonnement. Il fixe le quota journalier et le plafond d'enregistrements par appel.
+
+| `subscription` | Appels par jour | Enregistrements par appel | Appels par seconde |
+| --- | --- | --- | --- |
+| `free` (défaut) | 500 | 100 000 | 1 |
+| `premium_individual` | 5 000 | 250 000 | 1 |
+| `premium_institutional` | illimités | 250 000 | 1 |
+
+```python
+ComtradeClient(subscription="premium_individual")
+ClientFactory("comtrade", options={"subscription": "premium_individual"})
+```
+
+Deux arguments facultatifs remplacent les valeurs de l'offre : `rate_limit` (même format que `RATE_LIMIT`, un dictionnaire `{requests, unit, count}` ou une liste) et `records_limit`.
+
+Une réponse atteignant le plafond (ou `max_records`, s'il est inférieur) est considérée comme tronquée, et la requête est subdivisée. Il en va de même d'une réponse d'exactement 100 000 enregistrements, quelle que soit l'offre : elle trahit une offre déclarée au-dessus de celle de la clé. Un autre plafond appliqué par l'API sous la limite déclarée ne serait pas détecté.
+
 ## Fabriques
 
 [`ClientFactory`][statflows.core.factory.ClientFactory], [`build_client`][statflows.core.factory.build_client], [`build_queries`][statflows.core.factory.build_queries], [`filter_codes`][statflows.core.factory.filter_codes] et [`codelist_frame`][statflows.core.factory.codelist_frame] transforment des spécifications déclaratives (de simples dictionnaires) en clients et en objets de requête. Les travaux de téléchargement peuvent ainsi se décrire dans des fichiers de configuration.

@@ -30,10 +30,16 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
 
 # Modules du package
 from ...core.client import APIClient, FreshnessCheckMixin
-from ...core.rate_limiter import CompositeRateLimiter, RateLimiter, build_rate_limiter
+from ...core.rate_limiter import (
+    CompositeRateLimiter,
+    RateLimiter,
+    RateLimitExceeded,
+    build_rate_limiter,
+)
 from ...core.structures import DataflowStructure, DataflowStructureRegistry
 from . import parsing
 from .formats import (
@@ -57,6 +63,9 @@ with open(
     Path(__file__).parents[2] / "parameters" / "comtrade.json", encoding="utf-8"
 ) as f:
     PARAMETERS: dict[str, Any] = json.load(f)
+
+# Message accompagnant le HTTP 429 d'un quota épuisé ou d'un débit dépassé
+_QUOTA_MESSAGE = re.compile(r"rate limit (is )?exceeded", re.IGNORECASE)
 
 
 # Exception levée lorsqu'un appel à l'API UN Comtrade échoue
@@ -112,16 +121,32 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
             ``None`` a new registry is created and populated from the
             ``STRUCTURES`` section of ``parameters/comtrade.json``.
         rate_limiter: Optional rate limiter. When ``None`` and
-            ``auto_load_rate_limit`` is ``True``, it is built from the
-            ``RATE_LIMIT`` section of ``parameters/comtrade.json`` (a list of
-            limits → :class:`CompositeRateLimiter` enforcing 1 req/s and
-            500 req/day).
+            ``auto_load_rate_limit`` is ``True``, it is built from the limits of
+            ``subscription`` in ``parameters/comtrade.json``.
         auto_load_rate_limit: Whether to load the rate limiter automatically.
-        max_retries: Maximum number of HTTP retry attempts (inherited).
+        max_retries: Maximum number of HTTP retry attempts (inherited). The
+            ``Retry-After`` header is ignored, so that a retry never sleeps for
+            hours inside a request.
         backoff_factor: Backoff factor between retries (inherited).
+        subscription: Plan of the subscription key, setting the rate limits and
+            the per-call record limit: ``"free"`` (default; 500 calls per day,
+            100,000 records), ``"premium_individual"`` (5,000 calls per day,
+            250,000 records) or ``"premium_institutional"`` (no daily limit,
+            250,000 records). All are limited to one call per second.
+        rate_limit: Limits replacing those of the subscription, in the format
+            of ``RATE_LIMIT`` (one ``{requests, unit, count}`` dict or a list).
+            Ignored when ``rate_limiter`` is given.
+        records_limit: Per-call record limit replacing that of the
+            subscription.
+
+    Raises:
+        ValueError: If ``subscription`` is unknown, or ``rate_limit`` or
+            ``records_limit`` is invalid.
 
     Examples:
         >>> client = ComtradeClient()
+        >>> ComtradeClient(subscription="premium_individual").records_limit
+        250000
         >>> # Métadonnées d'une catégorie de référence
         >>> reporters = client.get_metadata(category="reporter")  # doctest: +SKIP
         >>> # Données tariffline
@@ -158,6 +183,9 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
         auto_load_rate_limit: bool = True,
         max_retries: int = 3,
         backoff_factor: float = 0.5,
+        subscription: str = "free",
+        rate_limit: dict[str, Any] | list[dict[str, Any]] | None = None,
+        records_limit: int | None = None,
     ) -> None:
         # Initialisation de la couche HTTP partagée (session, retry, close) et du
         # cache de fraîcheur (dates de publication par signature de disponibilité)
@@ -181,6 +209,27 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
             self.session.proxies.update(
                 {"http": self._proxy_url, "https": self._proxy_url}
             )
+
+        # Vérification de l'abonnement et du plafond d'enregistrements
+        subscriptions = PARAMETERS["SUBSCRIPTIONS"]
+        if subscription not in subscriptions:
+            raise ValueError(
+                f"Unknown subscription '{subscription}': expected one of "
+                f"{', '.join(subscriptions)}"
+            )
+        if records_limit is not None and records_limit <= 0:
+            raise ValueError("records_limit must be positive")
+        self.subscription = subscription
+        self.records_limit: int = (
+            records_limit
+            if records_limit is not None
+            else subscriptions[subscription]["LIMIT"]
+        )
+
+        # Limites explicites : une configuration invalide est une erreur, et non
+        # un client sans limiteur
+        if rate_limiter is None and rate_limit is not None:
+            rate_limiter = build_rate_limiter(rate_limit)
 
         # Rate limiter (argument ou chargement automatique depuis la configuration)
         if auto_load_rate_limit and rate_limiter is None:
@@ -212,17 +261,17 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
     def _load_rate_limiter(
         self,
     ) -> RateLimiter | CompositeRateLimiter | None:
-        """Build the rate limiter from the ``RATE_LIMIT`` configuration section.
+        """Build the rate limiter from the limits of the subscription.
 
-        The section is a list of ``{requests, unit, count}`` limits, so a
+        Its ``RATE_LIMIT`` entry is a list of ``{requests, unit, count}`` limits, so a
         :class:`CompositeRateLimiter` enforcing every limit simultaneously is
         returned (cf. :func:`build_rate_limiter`).
 
         Returns:
             A rate limiter, or ``None`` when no configuration is found.
         """
-        # Extraction de la section RATE_LIMIT
-        config = PARAMETERS.get("RATE_LIMIT")
+        # Extraction de la section RATE_LIMIT de l'abonnement
+        config = PARAMETERS["SUBSCRIPTIONS"][self.subscription].get("RATE_LIMIT")
         if config is None:
             logger.debug("No RATE_LIMIT configuration found")
             return None
@@ -235,6 +284,32 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
             # Échec non bloquant de chargement
             logger.warning(f"Could not load rate limiter: {e}")
             return None
+
+    # Méthode de création de la session, sans obéissance à l'en-tête Retry-After
+    def _create_session(
+        self, max_retries: int, backoff_factor: float
+    ) -> requests.Session:
+        """Create the retry session, ignoring the ``Retry-After`` header.
+
+        On an exhausted quota, the header may ask to wait for hours: retries
+        keep their short exponential backoff instead.
+
+        Args:
+            max_retries: Maximum number of retry attempts.
+            backoff_factor: Backoff factor between retries.
+
+        Returns:
+            Configured requests Session object.
+        """
+        # Initialisation d'un session
+        session = super()._create_session(max_retries, backoff_factor)
+        # Remplacement de la stratégie de chaque adaptateur monté
+        for adapter in session.adapters.values():
+            http_adapter = cast(HTTPAdapter, adapter)
+            http_adapter.max_retries = http_adapter.max_retries.new(
+                respect_retry_after_header=False
+            )
+        return session
 
     # Propriété d'URL de proxy formatée pour la session HTTP
     @property
@@ -285,6 +360,8 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
         Raises:
             ComtradeAPIError: On a non-200 response (with its HTTP status) or
                 a network error.
+            RateLimitExceeded: On an HTTP 429 reporting an exceeded rate limit,
+                once the retries are exhausted.
         """
         # Omission des paramètres non renseignés
         if params is not None:
@@ -297,6 +374,12 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
             status = e.response.status_code if e.response is not None else None
             reason = e.response.reason if e.response is not None else ""
             body = e.response.text.strip() if e.response is not None else ""
+            # Quota épuisé : arrêt du run et non échec de la requête. Tout autre
+            # refus (clé invalide comprise) reste une erreur
+            if status == 429 and _QUOTA_MESSAGE.search(body):
+                raise RateLimitExceeded(
+                    f"{context} refused: HTTP 429 - {body[:500]}"
+                ) from e
             raise ComtradeAPIError(
                 f"{context} failed: HTTP {status} {reason}"
                 f"{' - ' + body[:500] if body else ' (empty response body)'}",
@@ -573,6 +656,7 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
         Raises:
             ValueError: If ``format_output`` is not ``"JSON"``.
             ComtradeAPIError: On a non-200 response or a network error.
+            RateLimitExceeded: If the provider quota is exhausted.
         """
         # Seul le JSON est supporté
         if (format_output or "JSON").upper() != "JSON":
@@ -635,7 +719,9 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
 
         Returns:
             Tuple ``(DataFrame, truncated)`` where ``truncated`` is ``True``
-            when at least one call reached the per-call record limit.
+            when at least one call reached the per-call record limit
+            (:attr:`records_limit`, or ``maxRecords`` when lower) or returned
+            exactly the record limit of the free plan.
 
         Raises:
             ComtradeAPIError: If the API returns an error for any period.
@@ -643,6 +729,15 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
         # Découpage des périodes (None → un seul appel sans filtre de période)
         periods = api_kwargs.get("period")
         period_list = periods.split(",") if periods else [periods]
+
+        # Plafond effectif d'une réponse : celui de l'abonnement, abaissé par
+        # maxRecords. Un abonnement déclaré au-dessus de celui de la clé se
+        # trahit par une réponse au plafond exact de l'offre gratuite
+        max_records = params.get("maxRecords")
+        limit = self.records_limit
+        if max_records is not None:
+            limit = min(limit, max_records)
+        free_limit = PARAMETERS["SUBSCRIPTIONS"]["free"]["LIMIT"]
 
         frames, truncated = [], False
         for period in period_list:
@@ -658,7 +753,9 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
                 # Incrément du compteur d'appels API (y compris en cas d'échec)
                 self.api_calls += 1
 
-            truncated |= len(df) >= PARAMETERS["LIMIT"]
+            # Un comptage tient en une ligne : jamais tronqué
+            if not params.get("countOnly"):
+                truncated |= len(df) >= limit or len(df) == free_limit
             frames.append(df)
 
         return pd.concat(frames, ignore_index=True), truncated
@@ -687,7 +784,7 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
         """Fetch tariffline data from UN Comtrade.
 
         Issues one tariffline request per period (cf. :meth:`_fetch_tariffline`) and, when
-        the response hits the per-call record limit (``LIMIT``), recursively
+        the response hits the per-call record limit (:attr:`records_limit`), recursively
         subdivides it over any flow-defining dimension declared in
         :data:`DIMENSIONS` until each chunk fits. All ``getTariffline``
         arguments are exposed (with sensible defaults) so callers are not boxed
@@ -718,9 +815,9 @@ class ComtradeClient(FreshnessCheckMixin, APIClient):
 
         Raises:
             ValueError: If ``frequency`` is invalid.
-            RateLimitExceeded: Propagated from the rate limiter when the daily
-                quota is exhausted (a partially subdivided request is therefore
-                never recorded).
+            RateLimitExceeded: If the provider quota is exhausted, or if a
+                quota wait would outlast the deadline of the run (a partially
+                subdivided request is therefore never returned).
 
         Examples:
             >>> df, meta = client.get_data(

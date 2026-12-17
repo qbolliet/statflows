@@ -62,6 +62,25 @@ class MyClient(FreshnessCheckMixin, AbstractSDMXClient):
 
 Every client applies the limits declared in `parameters/<provider>.json` through a [`RateLimiter`][statflows.core.rate_limiter.RateLimiter] (sliding window), or a [`CompositeRateLimiter`][statflows.core.rate_limiter.CompositeRateLimiter] when several limits apply at once. Waiting times and request counts appear in the [`HttpStats`][statflows.core.reports.HttpStats] and [`RateLimitStats`][statflows.core.reports.RateLimitStats] of each report.
 
+### Comtrade subscriptions
+
+The `subscription` argument of `ComtradeClient` must match the plan of the subscription key. It sets the daily quota and the per-call record limit.
+
+| `subscription` | Calls per day | Records per call | Calls per second |
+| --- | --- | --- | --- |
+| `free` (default) | 500 | 100,000 | 1 |
+| `premium_individual` | 5,000 | 250,000 | 1 |
+| `premium_institutional` | unlimited | 250,000 | 1 |
+
+```python
+ComtradeClient(subscription="premium_individual")
+ClientFactory("comtrade", options={"subscription": "premium_individual"})
+```
+
+Two optional arguments replace the values of the plan: `rate_limit` (same format as `RATE_LIMIT`, one `{requests, unit, count}` dict or a list) and `records_limit`.
+
+A response reaching the record limit (or `max_records`, when lower) is considered truncated, and the request is split. So is a response of exactly 100,000 records, whatever the plan: it betrays a plan declared above that of the key. Another cap applied by the API below the declared limit would not be detected.
+
 ## Factories
 
 [`ClientFactory`][statflows.core.factory.ClientFactory], [`build_client`][statflows.core.factory.build_client], [`build_queries`][statflows.core.factory.build_queries], [`filter_codes`][statflows.core.factory.filter_codes] and [`codelist_frame`][statflows.core.factory.codelist_frame] turn declarative specifications (plain dictionaries) into clients and query objects. Download jobs can thus be described in configuration files.
