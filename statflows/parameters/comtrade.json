@@ -1,9 +1,26 @@
 {
-  "RATE_LIMIT": [
-    { "requests": 1, "unit": "seconds", "count": 1 },
-    { "requests": 500, "unit": "days", "count": 1 }
-  ],
-  "LIMIT": 100000,
+  "SUBSCRIPTIONS": {
+    "free": {
+      "RATE_LIMIT": [
+        { "requests": 1, "unit": "seconds", "count": 1 },
+        { "requests": 500, "unit": "days", "count": 1 }
+      ],
+      "LIMIT": 100000
+    },
+    "premium_individual": {
+      "RATE_LIMIT": [
+        { "requests": 1, "unit": "seconds", "count": 1 },
+        { "requests": 5000, "unit": "days", "count": 1 }
+      ],
+      "LIMIT": 250000
+    },
+    "premium_institutional": {
+      "RATE_LIMIT": [
+        { "requests": 1, "unit": "seconds", "count": 1 }
+      ],
+      "LIMIT": 250000
+    }
+  },
   "MEASURES": ["qty", "altQty", "netWgt", "grossWgt", "cifvalue", "fobvalue", "primaryValue"],
   "STRUCTURES": [
     {

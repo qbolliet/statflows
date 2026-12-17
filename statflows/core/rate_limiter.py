@@ -9,6 +9,9 @@ import logging
 import threading
 import time
 from collections import deque
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import Any, Literal
 
 # Module du package
@@ -20,6 +23,68 @@ logger = logging.getLogger(__name__)
 
 # Type pour les unités de temps
 TimeUnit = Literal["seconds", "minutes", "hours", "days", "weeks"]
+
+# Durée d'attente jusqu'à laquelle l'échéance d'un run n'est pas consultée : les
+# limites par seconde ou par minute ne font que cadencer les appels, et une
+# requête en cours à l'échéance doit pouvoir se terminer
+_SHORT_WAIT_SECONDS = 60.0
+
+# Temps restant avant l'échéance du run en cours (None : aucune échéance). Une
+# variable de contexte évite de modifier la signature des clients et de laisser
+# un état sur un limiteur partagé
+_TIME_LEFT: ContextVar[Callable[[], float] | None] = ContextVar(
+    "statflows_time_left", default=None
+)
+
+
+# Exception signalant un quota qui ne permet plus de poursuivre le run
+class RateLimitExceeded(BaseException):
+    """Raised when a quota does not allow the run to go on.
+
+    Either a quota wait is longer than the time left before the deadline of the
+    run, or the provider refused a call for an exhausted quota. It derives from
+    :class:`BaseException` so that the ``except Exception`` blocks isolating
+    sub-requests and lookups never turn it into an ordinary failure: catch it
+    by name.
+
+    Examples:
+        >>> try:
+        ...     raise RateLimitExceeded("daily quota exhausted")
+        ... except RateLimitExceeded as exc:
+        ...     print(exc)
+        daily quota exhausted
+    """
+
+
+# Gestionnaire de contexte bornant les attentes de quota par une échéance
+@contextmanager
+def wait_budget(time_left: Callable[[], float] | None) -> Iterator[None]:
+    """Bound the quota waits of the enclosed calls by a deadline.
+
+    Args:
+        time_left: Callable returning the seconds left before the deadline, or
+            ``None`` for no deadline.
+
+    Yields:
+        Nothing. Inside the block, :meth:`RateLimiter.acquire` raises
+        :class:`RateLimitExceeded` instead of starting a wait of more than a
+        minute that would outlast the time left.
+
+    Examples:
+        >>> limiter = RateLimiter(max_requests=1, time_unit="days")
+        >>> limiter.acquire()
+        >>> with wait_budget(lambda: 3600.0):
+        ...     limiter.acquire()  # doctest: +ELLIPSIS
+        Traceback (most recent call last):
+            ...
+        statflows.core.rate_limiter.RateLimitExceeded: ...
+    """
+    # Pose puis restauration, quelle que soit l'issue du bloc
+    token = _TIME_LEFT.set(time_left)
+    try:
+        yield
+    finally:
+        _TIME_LEFT.reset(token)
 
 
 # Classe de gestion du rate limiting
@@ -110,6 +175,11 @@ class RateLimiter:
         This method blocks until a request can be made without
         exceeding the rate limit.
 
+        Raises:
+            RateLimitExceeded: Inside :func:`wait_budget`, when the wait is
+                longer than a minute and than the time left. Nothing is waited
+                nor recorded.
+
         Example:
             >>> limiter = RateLimiter(max_requests=10, time_unit="seconds", time_count=1)
             >>> limiter.acquire()
@@ -121,6 +191,19 @@ class RateLimiter:
 
             # Calcul du temps d'attente nécessaire
             wait_seconds = self._wait_time()
+
+            # Attente de quota dépassant l'échéance du run : jamais entamée
+            time_left = _TIME_LEFT.get()
+            if (
+                time_left is not None
+                and wait_seconds > _SHORT_WAIT_SECONDS
+                and wait_seconds > time_left()
+            ):
+                raise RateLimitExceeded(
+                    f"quota of {self.max_requests} requests per {self.time_count} "
+                    f"{self.time_unit} exhausted: {wait_seconds:.0f}s wait beyond "
+                    "the deadline"
+                )
 
             # Attente si nécessaire
             if wait_seconds > 0:

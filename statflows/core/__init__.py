@@ -6,7 +6,12 @@ from .client import AbstractSDMXClient, APIClient
 from .queries import SDMXQueryRequest
 
 # Rate limiter
-from .rate_limiter import CompositeRateLimiter, RateLimiter, build_rate_limiter
+from .rate_limiter import (
+    CompositeRateLimiter,
+    RateLimiter,
+    RateLimitExceeded,
+    build_rate_limiter,
+)
 
 # Registre des dates de dernier téléchargement (lecture, tous formats)
 from .registry import RegistryEntry, iter_registry_entries
@@ -47,6 +52,7 @@ __all__ = [
     "RateLimiter",
     "CompositeRateLimiter",
     "build_rate_limiter",
+    "RateLimitExceeded",
     "SDMXVersion",
     "DimensionAtObservation",
     "StructureResourceType",

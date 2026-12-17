@@ -375,8 +375,10 @@ class DownloadReport:
         rows_written: Total rows written/upserted into DuckLake.
         empty: Number of queries that returned no new data.
         errors: Number of queries that failed.
-        stopped_early: Whether the run stopped on the graceful-shutdown
-            deadline before processing every query.
+        stopped_early: Whether the run stopped before processing every query
+            (deadline, ``SIGTERM`` or exhausted quota).
+        stop_reason: Cause of the early stop, ``None`` when the run went to
+            its end.
         n_queries_planned: Number of queries handed to the run.
         n_queries_remaining: Queries left unprocessed on an early stop.
         n_tables_created: Schemas created during the run (vs. upserted).
@@ -406,6 +408,7 @@ class DownloadReport:
     empty: int = 0
     errors: int = 0
     stopped_early: bool = False
+    stop_reason: str | None = None
     # Contexte de l'exécution
     n_queries_planned: int = 0
     n_queries_remaining: int = 0

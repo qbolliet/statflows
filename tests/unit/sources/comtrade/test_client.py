@@ -18,7 +18,8 @@ import pandas as pd
 import pytest
 import requests
 
-from statflows.core.rate_limiter import CompositeRateLimiter
+from statflows.core.factory import ClientFactory
+from statflows.core.rate_limiter import CompositeRateLimiter, RateLimitExceeded
 from statflows.core.structures import DataflowStructureRegistry
 from statflows.sources.comtrade import client as client_module
 from statflows.sources.comtrade.client import ComtradeAPIError, ComtradeClient
@@ -83,10 +84,127 @@ def test_rate_limiter_is_composite_by_default_and_overridable() -> None:
 
 def test_load_rate_limiter_without_section_or_with_bad_section(monkeypatch) -> None:
     comtrade = ComtradeClient(auto_load_rate_limit=False)
-    monkeypatch.setitem(client_module.PARAMETERS, "RATE_LIMIT", [{"requests": 0}])
+    free = client_module.PARAMETERS["SUBSCRIPTIONS"]["free"]
+    monkeypatch.setitem(free, "RATE_LIMIT", [{"requests": 0}])
     assert comtrade._load_rate_limiter() is None
-    monkeypatch.delitem(client_module.PARAMETERS, "RATE_LIMIT")
+    monkeypatch.delitem(free, "RATE_LIMIT")
     assert comtrade._load_rate_limiter() is None
+
+
+# ──────────────────────────────────────────────────────────────────────
+# Abonnements et plafond d'enregistrements
+# ──────────────────────────────────────────────────────────────────────
+
+
+def _limits(comtrade: ComtradeClient) -> list[tuple[int, str]]:
+    """``(requests, unit)`` of every limit of a client."""
+    limiter = comtrade.rate_limiter
+    members = getattr(limiter, "limiters", [limiter])
+    return [(member.max_requests, member.time_unit) for member in members]
+
+
+@pytest.mark.parametrize(
+    ("options", "limits", "records"),
+    [
+        ({}, [(1, "seconds"), (500, "days")], 100_000),
+        (
+            {"subscription": "premium_individual"},
+            [(1, "seconds"), (5000, "days")],
+            250_000,
+        ),
+        ({"subscription": "premium_institutional"}, [(1, "seconds")], 250_000),
+        (
+            {"rate_limit": {"requests": 7, "unit": "hours"}, "records_limit": 10},
+            [(7, "hours")],
+            10,
+        ),
+    ],
+)
+def test_subscription_sets_the_limits(options, limits, records) -> None:
+    # Construction par la fabrique : toutes les options sont exprimables en YAML
+    comtrade = ClientFactory("comtrade", options=options)()
+    assert _limits(comtrade) == limits
+    assert comtrade.records_limit == records
+
+
+def test_unknown_subscription_lists_the_accepted_names() -> None:
+    with pytest.raises(
+        ValueError, match="free, premium_individual, premium_institutional"
+    ):
+        ComtradeClient(subscription="premium")
+
+
+@pytest.mark.parametrize("options", [{"records_limit": 0}, {"rate_limit": []}])
+def test_invalid_limit_overrides_are_rejected(options) -> None:
+    with pytest.raises(ValueError):
+        ComtradeClient(**options)
+
+
+def test_explicit_rate_limiter_wins_over_rate_limit() -> None:
+    explicit = mock.Mock()
+    comtrade = ComtradeClient(
+        rate_limiter=explicit, rate_limit={"requests": 1, "unit": "days"}
+    )
+    assert comtrade.rate_limiter is explicit
+
+
+def _truncated(comtrade: ComtradeClient, rows: int, **params) -> bool:
+    """Truncation flag of a single call returning ``rows`` records."""
+    comtrade.rate_limiter = None
+    frame = pd.DataFrame(index=range(rows))
+    with mock.patch.object(comtrade, "_request_tariffline", return_value=frame):
+        return comtrade._fetch_tariffline({"period": "2022"}, **params)[1]
+
+
+@pytest.mark.parametrize(
+    ("subscription", "rows", "expected"),
+    [
+        ("free", 99_999, False),
+        ("free", 100_000, True),
+        # Abonnement déclaré au-dessus de celui de la clé
+        ("premium_individual", 100_000, True),
+        ("premium_individual", 100_001, False),
+        ("premium_individual", 250_000, True),
+    ],
+)
+def test_truncation_detection_per_subscription(subscription, rows, expected) -> None:
+    comtrade = ComtradeClient(subscription=subscription)
+    assert _truncated(comtrade, rows) is expected
+
+
+def test_truncation_follows_max_records_and_ignores_counts(client) -> None:
+    assert _truncated(client, 10, maxRecords=10) is True
+    assert _truncated(client, 9, maxRecords=10) is False
+    assert _truncated(client, 1, maxRecords=1, countOnly=True) is False
+
+
+def test_retry_after_header_is_ignored(client) -> None:
+    adapter = client.session.get_adapter("https://comtradeapi.un.org")
+    assert adapter.max_retries.respect_retry_after_header is False
+    # Stratégie de retentative par ailleurs inchangée
+    assert adapter.max_retries.total == 3
+    assert 429 in adapter.max_retries.status_forcelist
+
+
+@pytest.mark.parametrize(
+    "body",
+    ["Rate limit exceeded", '{"message": "Rate limit is exceeded. Try later."}'],
+)
+def test_exhausted_quota_is_not_an_api_error(client, body) -> None:
+    client.get.side_effect = _http_error(429, "Too Many Requests", body)
+    with pytest.raises(RateLimitExceeded, match="HTTP 429"):
+        client._get_json("/e")
+
+
+@pytest.mark.parametrize(
+    ("status", "body"),
+    [(401, "Access denied due to invalid subscription key."), (429, "Busy")],
+)
+def test_other_refusals_remain_api_errors(client, status, body) -> None:
+    client.get.side_effect = _http_error(status, "Err", body)
+    with pytest.raises(ComtradeAPIError) as exc:
+        client._get_json("/e")
+    assert exc.value.status_code == status
 
 
 def test_declared_structures_are_preloaded(client) -> None:
@@ -362,7 +480,7 @@ def test_get_data_expands_period_boundaries(client) -> None:
 def test_get_data_subdivides_when_the_record_limit_is_reached(
     client, monkeypatch
 ) -> None:
-    monkeypatch.setitem(client_module.PARAMETERS, "LIMIT", 2)
+    client.records_limit = 2
     client.get.side_effect = [
         _json_response(_rows(2)),  # limite atteinte → subdivision sur les flux
         _json_response(_rows(1)),
@@ -388,7 +506,7 @@ def test_get_data_subdivides_when_the_record_limit_is_reached(
 def test_get_data_keeps_a_truncated_response_that_cannot_be_split(
     client, monkeypatch, caplog
 ) -> None:
-    monkeypatch.setitem(client_module.PARAMETERS, "LIMIT", 1)
+    client.records_limit = 1
     client.get.return_value = _json_response(_rows(1))
 
     with caplog.at_level("WARNING"):

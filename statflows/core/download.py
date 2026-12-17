@@ -9,7 +9,8 @@ Production entry point that, for a list of provider queries:
    or fragments, see :mod:`statflows.core.registry`), together with the date
    and DuckLake snapshot of the last download that actually changed its data,
 4. Exports the provider structure registry when a new structure was fetched,
-5. Stops gracefully after a configurable runtime (e.g. 23 h) or on ``SIGTERM``,
+5. Stops gracefully after a configurable runtime (e.g. 23 h), on ``SIGTERM``
+   or on an exhausted provider quota,
 6. Closes the catalog connection cleanly.
 
 Both the registry persistence and the DuckLake writes can be buffered (see
@@ -57,6 +58,7 @@ from dt_ducklake_manager.utils import quote_ident, quote_literal
 from ..storage.json import Loader, Saver
 from .client import AbstractSDMXClient
 from .parsing import resolve_key_columns
+from .rate_limiter import RateLimitExceeded, wait_budget
 
 # Registre des dates de dernier téléchargement (lecture publique réexportée ici)
 from .registry import (
@@ -506,6 +508,14 @@ class SDMXDownloader:
     ``stopped_early=True``. Outside the main thread no handler can be
     installed; a warning is logged.
 
+    **Quota.** A quota wait longer than the time left before the deadline is
+    never started, and a provider refusing for an exhausted quota stops the run
+    too, with or without deadline (see
+    :class:`~statflows.core.rate_limiter.RateLimitExceeded`). The query in
+    progress, possibly already split into sub-requests, is neither recorded nor
+    counted as failed: it is downloaded again at the next run. The report
+    carries ``stopped_early=True`` and the cause in ``stop_reason``.
+
     Args:
         client: Provider SDMX client (e.g. ``EurostatClient``, ``OECDClient``).
         connector: DuckLake connector for the provider catalog. Opened once and
@@ -518,7 +528,8 @@ class SDMXDownloader:
         fresh_registry: When ``True``, start from an empty structure registry
             instead of loading ``structures_path``.
         max_runtime: Graceful-shutdown delay. The loop stops between two
-            queries once this much wall-clock time has elapsed. ``None``
+            queries once this much wall-clock time has elapsed, or during a
+            query rather than waiting for a quota beyond it. ``None``
             disables the deadline.
         categorical_threshold: ``categorical_threshold`` forwarded to
             dt_ducklake_manager: maximum number of distinct values for a column
@@ -781,7 +792,7 @@ class SDMXDownloader:
         query_list: list[Any],
         report: DownloadReport,
     ) -> None:
-        """Process the queries in order until done, deadline or SIGTERM.
+        """Process the queries until done, deadline, SIGTERM or quota.
 
         Args:
             conn: Open DuckLake connection.
@@ -814,6 +825,10 @@ class SDMXDownloader:
             except _GracefulStop:
                 self._stop_early(report, len(query_list) - index, "SIGTERM received")
                 break
+            # Quota épuisé : les requêtes suivantes échoueraient à leur tour
+            except RateLimitExceeded as e:
+                self._stop_early(report, len(query_list) - index, str(e))
+                break
             # Si échec : la date n'est pas mise à jour → la requête sera retentée
             except Exception as e:
                 # Logging
@@ -831,11 +846,12 @@ class SDMXDownloader:
         Args:
             report: Run report to update in place.
             remaining: Queries left unprocessed.
-            reason: Human-readable cause, for the logs.
+            reason: Human-readable cause, for the logs and the report.
         """
         # Requêtes laissées de côté
         report.n_queries_remaining = remaining
         report.stopped_early = True
+        report.stop_reason = reason
         # Logging
         logger.warning(
             f"Graceful shutdown: {reason}, stopping after {report.processed} "
@@ -927,6 +943,7 @@ class SDMXDownloader:
 
         Raises:
             _GracefulStop: If ``SIGTERM`` interrupted the fetch.
+            RateLimitExceeded: If a quota stopped the fetch.
         """
         # Clé identifiante de la requête
         key = query.identity_key()
@@ -949,7 +966,8 @@ class SDMXDownloader:
             if self._stop_requested:
                 raise _GracefulStop()
             # Récupération des données (complète ou incrémentale selon ``since``)
-            df = self._client.fetch_updates(query, since, self._n_observations)
+            with wait_budget(None if self._max_runtime is None else self._time_left):
+                df = self._client.fetch_updates(query, since, self._n_observations)
         finally:
             self._interruptible = False
             # Coût de la requête, imputé même si la récupération a échoué
@@ -1503,6 +1521,13 @@ class SDMXDownloader:
         if self._max_runtime is None or self._t0 is None:
             return False
         return (_now() - self._t0) >= self._max_runtime
+
+    # Méthode de calcul du temps restant avant l'échéance
+    def _time_left(self) -> float:
+        """Return the seconds left before the deadline of the current run."""
+        # Appelée seulement pendant un run doté d'une échéance
+        elapsed = _now() - cast(datetime, self._t0)
+        return (cast(timedelta, self._max_runtime) - elapsed).total_seconds()
 
     # Méthode de calcul du fragment de registre d'une requête
     def _shard_for(self, query: Any) -> str | None:
