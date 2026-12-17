@@ -489,6 +489,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Time limit and graceful shutdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exhausted-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exhausted quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1099,6 +1116,34 @@
     
   
     build_rate_limiter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/RateLimitExceeded/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RateLimitExceeded
   
 
     
@@ -2646,6 +2691,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Time limit and graceful shutdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exhausted-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exhausted quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2781,6 +2843,14 @@
 <p>Each <code>QueryReport.freshness</code> counts the lookups sent (<code>n_checks</code>), the answers served by the cache (<code>n_cache_hits</code>) and the unresolved lookups (<code>n_unresolved</code>). <code>DownloadReport.to_metrics()</code> sums them as <code>n_freshness_checks</code>, <code>n_freshness_cache_hits</code> and <code>n_freshness_unresolved</code>, next to <code>n_http_requests</code>.</p>
 <h2 id="time-limit-and-graceful-shutdown">Time limit and graceful shutdown</h2>
 <p><code>max_runtime</code> (23 hours by default) stops the loop between two queries once the deadline has elapsed. In the case of a <code>SIGTERM</code> (for example a Kubernetes pod being stopped), the fetch in progress is aborted, pending writes and the registry are flushed, and <code>run()</code> returns its report with <code>stopped_early=True</code>.</p>
+<h3 id="exhausted-quota">Exhausted quota</h3>
+<p>A daily quota can ask for a wait of almost 24 hours in the middle of a query. The run stops instead, in two cases:</p>
+<ul>
+<li>the rate limiter would have to wait more than a minute <strong>and</strong> beyond the <code>max_runtime</code> deadline. Such a wait is never started. Shorter waits (limits per second or per minute) are unchanged, as is every wait when <code>max_runtime=None</code>;</li>
+<li>the provider refuses a call for an exhausted quota, with or without deadline. This is currently detected for Comtrade only (HTTP 429 with the message "Rate limit exceeded", once the short retries are exhausted). Any other refusal, an invalid key included, remains a query error.</li>
+</ul>
+<p>The query in progress is neither recorded nor counted as failed: it is downloaded again at the next run. Pending writes and the registry are flushed, and the report carries <code>stopped_early=True</code> with the cause in <code>stop_reason</code>.</p>
+<p>Outside the orchestrator, a Comtrade client raises <a class="autorefs autorefs-internal" title="RateLimitExceeded" href="../api/core/RateLimitExceeded/#statflows.core.rate_limiter.RateLimitExceeded"><code>RateLimitExceeded</code></a> on such a refusal. It does not derive from <code>Exception</code>, so <code>except Exception</code> does not catch it.</p>
 <h2 id="reading-the-registry">Reading the registry</h2>
 <p>Downstream steps read the registry with <a class="autorefs autorefs-internal" title="iter_registry_entries" href="../api/core/iter_registry_entries/#statflows.core.registry.iter_registry_entries"><code>iter_registry_entries</code></a>. This function works whether the registry is a single file or sharded, local or on S3, and it yields frozen <a class="autorefs autorefs-internal" title="RegistryEntry
 

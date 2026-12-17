@@ -458,6 +458,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Limitation de débit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#abonnements-comtrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abonnements Comtrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1067,6 +1084,34 @@
     
   
     build_rate_limiter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/RateLimitExceeded/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RateLimitExceeded
   
 
     
@@ -2608,6 +2653,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Limitation de débit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#abonnements-comtrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abonnements Comtrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2736,6 +2798,43 @@
   
       dataclass
   " href="../api/core/RateLimitStats/#statflows.core.reports.RateLimitStats"><code>RateLimitStats</code></a> de chaque rapport.</p>
+<h3 id="abonnements-comtrade">Abonnements Comtrade</h3>
+<p>L'argument <code>subscription</code> de <code>ComtradeClient</code> doit correspondre à l'offre de la clé d'abonnement. Il fixe le quota journalier et le plafond d'enregistrements par appel.</p>
+<table>
+<thead>
+<tr>
+<th><code>subscription</code></th>
+<th>Appels par jour</th>
+<th>Enregistrements par appel</th>
+<th>Appels par seconde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>free</code> (défaut)</td>
+<td>500</td>
+<td>100 000</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>premium_individual</code></td>
+<td>5 000</td>
+<td>250 000</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>premium_institutional</code></td>
+<td>illimités</td>
+<td>250 000</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ComtradeClient</span><span class="p">(</span><span class="n">subscription</span><span class="o">=</span><span class="s2">"premium_individual"</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">ClientFactory</span><span class="p">(</span><span class="s2">"comtrade"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"subscription"</span><span class="p">:</span> <span class="s2">"premium_individual"</span><span class="p">})</span>
+</span></code></pre></div>
+<p>Deux arguments facultatifs remplacent les valeurs de l'offre : <code>rate_limit</code> (même format que <code>RATE_LIMIT</code>, un dictionnaire <code>{requests, unit, count}</code> ou une liste) et <code>records_limit</code>.</p>
+<p>Une réponse atteignant le plafond (ou <code>max_records</code>, s'il est inférieur) est considérée comme tronquée, et la requête est subdivisée. Il en va de même d'une réponse d'exactement 100 000 enregistrements, quelle que soit l'offre : elle trahit une offre déclarée au-dessus de celle de la clé. Un autre plafond appliqué par l'API sous la limite déclarée ne serait pas détecté.</p>
 <h2 id="fabriques">Fabriques</h2>
 <p><a class="autorefs autorefs-internal" title="ClientFactory" href="../api/core/ClientFactory/#statflows.core.factory.ClientFactory"><code>ClientFactory</code></a>, <a class="autorefs autorefs-internal" title="build_client" href="../api/core/build_client/#statflows.core.factory.build_client"><code>build_client</code></a>, <a class="autorefs autorefs-internal" title="build_queries" href="../api/core/build_queries/#statflows.core.factory.build_queries"><code>build_queries</code></a>, <a class="autorefs autorefs-internal" title="filter_codes" href="../api/core/filter_codes/#statflows.core.factory.filter_codes"><code>filter_codes</code></a> et <a class="autorefs autorefs-internal" title="codelist_frame" href="../api/core/codelist_frame/#statflows.core.factory.codelist_frame"><code>codelist_frame</code></a> transforment des spécifications déclaratives (de simples dictionnaires) en clients et en objets de requête. Les travaux de téléchargement peuvent ainsi se décrire dans des fichiers de configuration.</p>
 <p><code>ClientFactory</code> est une petite recette sérialisable, composée d'une cible et de ses options, qui construit un <strong>nouveau</strong> client à chaque appel. C'est l'objet à transmettre quand le client se crée ailleurs, par exemple dans un autre processus, dans un nœud de pipeline ou à partir d'une configuration YAML ou JSON.</p>
@@ -2744,32 +2843,32 @@
 <li>Tout est vérifié à la création de la fabrique et non au premier appel. La cible est importée, une option inconnue ou manquante lève <code>TypeError</code>, et une chaîne est convertie dans l'enum qu'attend le paramètre (<code>"v3"</code> ou <code>"V3"</code> donne <code>SDMXVersion.V3</code>).</li>
 <li>Les <code>credentials</code> (clés d'API...) sont transmis au client mais jamais affichés. Le <code>repr</code> n'en montre que le nombre.</li>
 </ul>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># conf/eurostat.yml</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">client</span><span class="p">:</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eurostat</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">options</span><span class="p">:</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v3</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># conf/eurostat.yml</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">client</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eurostat</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">options</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v3</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
 </span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientFactory</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows.core.download</span><span class="w"> </span><span class="kn">import</span> <span class="n">download_updates</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"conf/eurostat.yml"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">factory</span> <span class="o">=</span> <span class="n">ClientFactory</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s2">"client"</span><span class="p">])</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># ClientFactory('eurostat', options={'api_version': &lt;SDMXVersion.V3: 'v3'&gt;, 'timeout': 120})</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">with</span> <span class="n">factory</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">report</span> <span class="o">=</span> <span class="n">download_updates</span><span class="p">(</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>        <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>        <span class="n">queries</span><span class="o">=</span><span class="n">queries</span><span class="p">,</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>        <span class="n">connector</span><span class="o">=</span><span class="n">connector</span><span class="p">,</span>
-</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>        <span class="n">structures_path</span><span class="o">=</span><span class="s2">"registries/eurostat_structures.json"</span><span class="p">,</span>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        <span class="n">last_download_path</span><span class="o">=</span><span class="s2">"registries/eurostat_last_download.json"</span><span class="p">,</span>
-</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientFactory</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statflows.core.download</span><span class="w"> </span><span class="kn">import</span> <span class="n">download_updates</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"conf/eurostat.yml"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">factory</span> <span class="o">=</span> <span class="n">ClientFactory</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s2">"client"</span><span class="p">])</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># ClientFactory('eurostat', options={'api_version': &lt;SDMXVersion.V3: 'v3'&gt;, 'timeout': 120})</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">with</span> <span class="n">factory</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">report</span> <span class="o">=</span> <span class="n">download_updates</span><span class="p">(</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="n">queries</span><span class="o">=</span><span class="n">queries</span><span class="p">,</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>        <span class="n">connector</span><span class="o">=</span><span class="n">connector</span><span class="p">,</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>        <span class="n">structures_path</span><span class="o">=</span><span class="s2">"registries/eurostat_structures.json"</span><span class="p">,</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>        <span class="n">last_download_path</span><span class="o">=</span><span class="s2">"registries/eurostat_last_download.json"</span><span class="p">,</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="p">)</span>
 </span></code></pre></div>
 <p>Pour Comtrade, la clé d'abonnement se transmet comme un identifiant, par exemple <code>ClientFactory("comtrade", credentials={"subscription_key": key})</code>. Quand le client est nécessaire tout de suite, <code>build_client(provider, **options)</code> en est l'équivalent immédiat pour les alias de fournisseur. Ainsi, <code>build_client("comtrade")</code> est typé <code>ComtradeClient</code>.</p>
 
